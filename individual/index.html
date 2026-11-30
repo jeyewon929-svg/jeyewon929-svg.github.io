@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOUGH, NUTS!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+
+
+    <div id="wrap">
+        <header>
+            <input type="checkbox" id="navToggle">
+            <h1><a href="index.html">DOUGH, NUTS!</a></h1>
+            <label for="navToggle" class="hamburger">🍩</label>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="index.html" class="on">HOME</a></li>
+                    <li><a href="inside.html">INSIDE</a></li>
+                    <li><a href="picks.html">MY PICKS</a></li>
+                </ul>
+                <label for="navToggle" class="btn-close">x</label>
+            </nav>
+        </header>
+
+
+
+
+        <main>
+            <!-- donut-box : 도넛을 누르면 주소가 #cut 으로 바뀌고 :target 으로 갈라짐 -->
+            <div class="donut-box" id="cut">
+                <h2 class="title">DOUGH, NUTS!</h2>
+                <a href="#cut" class="donut">
+                    <img class="left" src="img/jam_open_left.png" alt="">
+                    <img class="right" src="img/jam_open_right.png" alt="갈라진 딸기잼 도넛">
+                    <img class="whole" src="img/jam_whole.png" alt="딸기잼 도넛">
+                </a>
+                <p class="tagline">Crack it open.<br>Taste the inside.</p>
+                <p class="hint">도넛을 클릭해서 잘라보세요</p>
+                <a href="#" class="btn back">다시 합치기</a>
+            </div>
+
+
+
+
+            <!-- why-box : 글 + 사진을 한 줄씩, 좌우 번갈아 -->
+            <div class="why-box">
+                <h2 class="big">WHY DONUTS?</h2>
+                <div class="row">
+                    <div class="txt">
+                        <h3>SHAPE</h3>
+                        <p>모양 — 둥근 링과 구멍 없는 볼</p>
+                    </div>
+                    <img src="img/shape.png" alt="밀크초코 링 도넛">
+                </div>
+                <div class="row reverse">
+                    <div class="txt">
+                        <h3>COATING</h3>
+                        <p>코팅 — 글레이즈, 아이싱, 토핑</p>
+                    </div>
+                    <img src="img/coating.png" alt="바닐라 링 도넛">
+                </div>
+                <div class="row">
+                    <div class="txt">
+                        <h3>TEXTURE</h3>
+                        <p>식감 — 폭신한 빵과 쫀득한 잼</p>
+                    </div>
+                    <img src="img/texture.png" alt="블루베리잼 도넛 단면">
+                </div>
+                <a href="inside.html" class="btn">도넛 속 살펴보기</a>
+            </div>
+        </main>
+
+
+
+
+
+
+
+        <footer>
+            <p>&copy; DOUGH, NUTS! 2026.</p>
+            <ul>
+                <li><a href="#">Back to top</a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PICKS | DOUGH, NUTS!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <div id="wrap">
+        <header>
+            <input type="checkbox" id="navToggle">
+            <h1><a href="index.html">DOUGH, NUTS!</a></h1>
+            <label for="navToggle" class="hamburger">🍩</label>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="inside.html">INSIDE</a></li>
+                    <li><a href="picks.html" class="on">MY PICKS</a></li>
+                </ul>
+                <label for="navToggle" class="btn-close">x</label>
+            </nav>
+        </header>
+
+        
+
+        <main>
+            <!-- picks-box : 사진을 누르면 모달창이 열림 -->
+            <div class="picks-box">
+                <h2 class="big">MY PICKS</h2>
+                <ul class="tags">
+                    <li>#얇은 코팅</li>
+                    <li>#쫀득한 반죽</li>
+                    <li>#알록달록 토핑</li>
+                </ul>
+                <p class="hint">👆 도넛을 눌러 추천 이유를 확인해 보세요</p>
+                <div class="row">
+                    <span class="num">01</span>
+                    <a href="#modal1"><img src="img/pick_glazed.png" alt="글레이즈드 링 도넛"></a>
+                    <div class="txt">
+                        <h3>글레이즈드</h3>
+                        <p>얇은 설탕 코팅이 바삭하게 깨지는 기본 맛.</p>
+                    </div>
+                </div>
+                <div class="row reverse">
+                    <span class="num">02</span>
+                    <a href="#modal2"><img src="img/pick_pink.png" alt="핑크 마블 링 도넛"></a>
+                    <div class="txt">
+                        <h3>핑크 마블</h3>
+                        <p>달콤한 아이싱에 피스타치오가 고소해요.</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <span class="num">03</span>
+                    <a href="#modal3"><img src="img/pick_lavender.png" alt="라벤더 링 도넛"></a>
+                    <div class="txt">
+                        <h3>라벤더 스프링클</h3>
+                        <p>알록달록 스프링클이 씹히는 재미가 있어요.</p>
+                    </div>
+                </div>
+                <div id="modal1" class="modal">
+                    <div class="modal-content">
+                        <a href="#" class="close-btn">&times;</a>
+                        <img src="img/pick_glazed.png" alt="글레이즈드 링 도넛 큰 이미지">
+                        <p>01 글레이즈드 : 얇은 설탕 코팅이 감싸져 있는 기본 맛.</p>
+                    </div>
+                </div>
+                <div id="modal2" class="modal">
+                    <div class="modal-content">
+                        <a href="#" class="close-btn">&times;</a>
+                        <img src="img/pick_pink.png" alt="핑크 마블 링 도넛 큰 이미지">
+                        <p>02 핑크 마블 : 달콤한 아이싱에 피스타치오가 고소해요.</p>
+                    </div>
+                </div>
+                <div id="modal3" class="modal">
+                    <div class="modal-content">
+                        <a href="#" class="close-btn">&times;</a>
+                        <img src="img/pick_lavender.png" alt="라벤더 링 도넛 큰 이미지">
+                        <p>03 라벤더 스프링클 : 알록달록한 스프링클이 씹혀요.</p>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            
+            <!-- drink-box -->
+            <div class="drink-box">
+                <img src="img/drink.jpg" alt="바닐라 도넛과 딸기 라떼">
+                <div class="txt">
+                    <h2>나의 음료 조합</h2>
+                    <p>바닐라 도넛 + 딸기 라떼<br>우유가 단맛을 부드럽게 눌러줘요.</p>
+                    <a href="index.html" class="btn">첫 화면으로</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; DOUGH, NUTS! 2026.</p>
+            <ul>
+                <li><a href="#">Back to top</a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+
+</html>
