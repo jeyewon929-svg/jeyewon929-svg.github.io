@@ -1,0 +1,1079 @@
+/*======== RESET CSS =========*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: #3A2218;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+body {
+    font-family: "Inter", "Noto Sans KR", sans-serif;
+    font-weight: 600;
+    color: #3A2218;
+    background: #E9F89D;
+}
+
+h1,
+h2,
+h3,
+strong {
+    font-weight: 600;
+}
+
+/* 설명 글은 보통 굵기 */
+p {
+    font-size: 19px;
+    font-weight: 400;
+}
+
+/*======== HEADER =========*/
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 80px;
+    padding: 0 40px;
+    background: #E9F89D;
+    z-index: 10;
+}
+
+header h1 {
+    font-size: 22px;
+}
+
+#navToggle {
+    display: none;
+}
+
+.hamburger {
+    font-size: 36px;
+    cursor: pointer;
+}
+
+/* 메뉴 */
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: 100%;
+    width: 30%;
+    height: 100vh;
+    padding: 120px 50px;
+    background: #FBE7A0;
+    transition: all .5s ease-in-out;
+}
+
+.side-nav li {
+    line-height: 70px;
+    border-bottom: 2px solid;
+}
+
+.side-nav a {
+    display: block;
+    font-size: 30px;
+}
+
+.side-nav a:hover {
+    color: #F0A28C;
+}
+
+/* 현재 페이지 */
+.side-nav a.on {
+    text-decoration: underline;
+}
+
+.btn-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* 체크되면(🍩 클릭) */
+#navToggle:checked~.side-nav {
+    transform: translateX(-100%);
+}
+
+/*======== MAIN =========*/
+main {
+    padding: 0 40px;
+}
+
+/* 구간과 구간 사이 여백 + 넓은 화면에서 내용을 가운데로 모음 */
+main>div {
+    max-width: 1520px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 240px;
+}
+
+/* 영문 제목 */
+.big {
+    font-size: 110px;
+    letter-spacing: -6px;
+    line-height: 1;
+    padding: 40px 0;
+}
+
+.btn {
+    display: block;
+    width: 220px;
+    height: 56px;
+    margin: 40px auto 0;
+    line-height: 56px;
+    text-align: center;
+    border-radius: 28px;
+    background: #3A2218;
+    color: #E9F89D;
+    font-size: 18px;
+    transition: background .3s;
+}
+
+.btn:hover {
+    background: #F0A28C;
+    color: #3A2218;
+}
+
+.hint {
+    margin-top: 30px;
+}
+
+/* 페이지가 열릴 때 큰 제목이 아래에서 올라오며 나타남 (한 번만) */
+.title,
+.donut-box .big,
+.picks-box .big {
+    animation: rise 1s;
+}
+
+@keyframes rise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+/*======== DONUT BOX : 클릭하면 갈라지는 도넛 =========*/
+.donut-box {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    /* 클릭했을 때 제목이 상단 메뉴에 가려지지 않게 */
+    scroll-margin-top: 80px;
+}
+
+/* 도넛 안내 문구는 굵게 */
+.donut-box .hint {
+    font-weight: 600;
+}
+
+.title {
+    font-size: clamp(120px, 13vw, 190px);
+    letter-spacing: -8px;
+    line-height: 1;
+    padding-top: 40px;
+}
+
+/* 사진 3장을 같은 자리에 겹쳐 놓음 */
+.donut {
+    display: block;
+    position: relative;
+    width: 765px;
+    max-width: 100%;
+    margin: -90px auto 0;
+}
+
+.donut img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: all .6s;
+}
+
+/* 통도넛은 제자리에 두어 높이를 잡고, 조각 2장만 그 위에 겹침
+   통도넛은 빨리 사라지게 해서 잔상 줄이기 */
+.donut .whole {
+    position: relative;
+    transition: opacity .25s;
+}
+
+/* 갈라진 조각 : 평소엔 숨어서 가운데로 모여 있음 */
+.donut .left,
+.donut .right {
+    opacity: 0;
+}
+
+.donut .left {
+    transform: translateX(14%) rotate(4deg);
+}
+
+.donut .right {
+    transform: translateX(-14%) rotate(-4deg);
+}
+
+/* 클릭(:target) → 통도넛은 사라지고 조각이 벌어짐 */
+.donut-box:target .whole {
+    opacity: 0;
+}
+
+.donut-box:target .left,
+.donut-box:target .right {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.back,
+.donut-box:target .hint {
+    display: none;
+}
+
+.donut-box:target .back {
+    display: block;
+}
+
+/* 데굴데굴 등장 : 왼쪽에서 반 바퀴 굴러와 멈춤 (HOME) */
+
+.donut.roll {
+    animation: roll 1.2s ease-out;
+}
+
+@keyframes roll {
+    0% {
+        opacity: 0;
+        transform: translateX(-60%) rotate(-180deg);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
+}
+
+/* 스프링클 비 : 도넛을 자를 때 한 번만 */
+.sprinkles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sprinkles span {
+    position: absolute;
+    top: 0;
+    width: 8px;
+    height: 24px;
+    border-radius: 4px;
+    background: #F0A28C;
+    opacity: 0;
+}
+
+.donut-box:target .sprinkles span {
+    animation: drop 1.8s ease-in both;
+}
+
+.sprinkles span:nth-child(1) { left: 4%; }
+.sprinkles span:nth-child(2) { left: 52%; }
+.sprinkles span:nth-child(3) { left: 19%; }
+.sprinkles span:nth-child(4) { left: 71%; }
+.sprinkles span:nth-child(5) { left: 36%; }
+.sprinkles span:nth-child(6) { left: 90%; }
+.sprinkles span:nth-child(7) { left: 10%; }
+.sprinkles span:nth-child(8) { left: 60%; }
+.sprinkles span:nth-child(9) { left: 27%; }
+.sprinkles span:nth-child(10) { left: 79%; }
+.sprinkles span:nth-child(11) { left: 44%; }
+.sprinkles span:nth-child(12) { left: 96%; }
+.sprinkles span:nth-child(13) { left: 7%; }
+.sprinkles span:nth-child(14) { left: 56%; }
+.sprinkles span:nth-child(15) { left: 23%; }
+.sprinkles span:nth-child(16) { left: 75%; }
+.sprinkles span:nth-child(17) { left: 40%; }
+.sprinkles span:nth-child(18) { left: 93%; }
+.sprinkles span:nth-child(19) { left: 14%; }
+.sprinkles span:nth-child(20) { left: 65%; }
+.sprinkles span:nth-child(21) { left: 31%; }
+.sprinkles span:nth-child(22) { left: 83%; }
+.sprinkles span:nth-child(23) { left: 48%; }
+.sprinkles span:nth-child(24) { left: 87%; }
+
+/* 색 4가지 */
+.sprinkles span:nth-child(4n+2) { background: #C8324A; }
+.sprinkles span:nth-child(4n+3) { background: #B9A0E0; }
+.sprinkles span:nth-child(4n) { background: #FFFFFF; }
+
+/* 조각마다 출발 시간과 속도를 다르게 */
+.donut-box:target .sprinkles span:nth-child(1) { animation-delay: 0s; animation-duration: 1.9s; }
+.donut-box:target .sprinkles span:nth-child(2) { animation-delay: 0.42s; animation-duration: 2.0s; }
+.donut-box:target .sprinkles span:nth-child(3) { animation-delay: 0.18s; animation-duration: 2.1s; }
+.donut-box:target .sprinkles span:nth-child(4) { animation-delay: 0.63s; animation-duration: 2.2s; }
+.donut-box:target .sprinkles span:nth-child(5) { animation-delay: 0.31s; animation-duration: 1.8s; }
+.donut-box:target .sprinkles span:nth-child(6) { animation-delay: 0.07s; animation-duration: 1.5s; }
+.donut-box:target .sprinkles span:nth-child(7) { animation-delay: 0.55s; animation-duration: 1.6s; }
+.donut-box:target .sprinkles span:nth-child(8) { animation-delay: 0.12s; animation-duration: 1.7s; }
+.donut-box:target .sprinkles span:nth-child(9) { animation-delay: 0.71s; animation-duration: 1.9s; }
+.donut-box:target .sprinkles span:nth-child(10) { animation-delay: 0.25s; animation-duration: 2.0s; }
+.donut-box:target .sprinkles span:nth-child(11) { animation-delay: 0.48s; animation-duration: 2.1s; }
+.donut-box:target .sprinkles span:nth-child(12) { animation-delay: 0.37s; animation-duration: 2.2s; }
+.donut-box:target .sprinkles span:nth-child(13) { animation-delay: 0.66s; animation-duration: 1.8s; }
+.donut-box:target .sprinkles span:nth-child(14) { animation-delay: 0.03s; animation-duration: 1.5s; }
+.donut-box:target .sprinkles span:nth-child(15) { animation-delay: 0.34s; animation-duration: 1.6s; }
+.donut-box:target .sprinkles span:nth-child(16) { animation-delay: 0.52s; animation-duration: 1.7s; }
+.donut-box:target .sprinkles span:nth-child(17) { animation-delay: 0.15s; animation-duration: 1.9s; }
+.donut-box:target .sprinkles span:nth-child(18) { animation-delay: 0.75s; animation-duration: 2.0s; }
+.donut-box:target .sprinkles span:nth-child(19) { animation-delay: 0.45s; animation-duration: 2.1s; }
+.donut-box:target .sprinkles span:nth-child(20) { animation-delay: 0.22s; animation-duration: 2.2s; }
+.donut-box:target .sprinkles span:nth-child(21) { animation-delay: 0.59s; animation-duration: 1.8s; }
+.donut-box:target .sprinkles span:nth-child(22) { animation-delay: 0.1s; animation-duration: 1.5s; }
+.donut-box:target .sprinkles span:nth-child(23) { animation-delay: 0.68s; animation-duration: 1.6s; }
+.donut-box:target .sprinkles span:nth-child(24) { animation-delay: 0.28s; animation-duration: 1.7s; }
+
+@keyframes drop {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(700px) rotate(300deg);
+    }
+}
+
+/* 잼 방울 : 도넛이 갈라진 뒤 단면에서 아래로 똑 떨어짐 (HOME) */
+.drip {
+    position: absolute;
+    top: 52%;
+    left: 49%;
+    width: 22px;
+    height: 28px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: #C8324A;
+    opacity: 0;
+    z-index: 1;
+}
+
+.drip:nth-child(5) {
+    left: 46%;
+    width: 15px;
+    height: 19px;
+}
+
+.drip:nth-child(6) {
+    left: 52%;
+    width: 17px;
+    height: 22px;
+}
+
+.donut-box:target .drip {
+    animation: drip 1.4s ease-in .6s both;
+}
+
+.donut-box:target .drip:nth-child(5) {
+    animation-delay: 1s;
+}
+
+.donut-box:target .drip:nth-child(6) {
+    animation-delay: 1.4s;
+}
+
+@keyframes drip {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(.3);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(260px) scale(.8);
+    }
+}
+
+/* HOME 첫 화면 : 제목, 도넛, 문구, 버튼이 한 화면에 보이게 (PC 화면) */
+@media (min-width: 769px) {
+    .title~.donut {
+        width: calc((100vh - 270px) * 1.3);
+        max-width: 765px;
+    }
+
+    .donut-box .tagline {
+        bottom: 340px;
+    }
+
+    .donut-box .title {
+        padding-top: 16px;
+    }
+
+    .donut-box .hint {
+        margin-top: 16px;
+    }
+
+    .donut-box .back {
+        margin-top: 20px;
+    }
+}
+
+.tagline {
+    position: absolute;
+    left: 0;
+    bottom: 200px;
+    font-size: 36px;
+    line-height: 1.2;
+    text-align: left;
+}
+
+/*======== 글 + 사진 한 줄 (HOME · MY PICKS) =========*/
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* 사진을 반대쪽으로 */
+.row.reverse {
+    flex-direction: row-reverse;
+}
+
+.row h3 {
+    font-size: 90px;
+    letter-spacing: -5px;
+    line-height: 1;
+    /* 한글이 단어 중간에서 끊기지 않게 */
+    word-break: keep-all;
+}
+
+.row img {
+    width: 40%;
+    transition: transform .4s;
+}
+
+/* WHY DONUTS : 사진은 작게, 글씨와 사진 모두 안쪽으로 (PC 화면) */
+@media (min-width: 769px) {
+    .why-box .row img {
+        width: 35%;
+        margin-right: 6%;
+    }
+
+    .why-box .row.reverse img {
+        margin-right: 0;
+        margin-left: 6%;
+    }
+
+    .why-box .row .txt {
+        padding-left: 8%;
+    }
+
+    .why-box .row.reverse .txt {
+        padding-left: 0;
+        padding-right: 8%;
+    }
+}
+
+/* 마우스를 올리면 사진 확대 */
+.row img:hover {
+    transform: scale(1.05);
+}
+
+
+
+
+
+
+
+
+/*======== INSIDE =========*/
+.anatomy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anatomy .donut {
+    margin: 0;
+}
+
+/* ①②③ 설명 : 갈라진 뒤에 나타남 */
+.note {
+    width: 240px;
+    text-align: left;
+    opacity: 0;
+    transition: opacity .6s;
+}
+
+.note li {
+    margin: 30px 0;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.note strong {
+    display: block;
+    font-size: 28px;
+}
+
+.donut-box:target .note {
+    opacity: 1;
+}
+
+.compare-list {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+}
+
+.compare-list strong {
+    display: block;
+    margin-top: 16px;
+    font-size: 32px;
+}
+
+/* RING vs JAM : 두 칸을 반씩 나눠 가짐 */
+.compare-list li {
+    width: 50%;
+}
+
+/* 링 도넛 사진 크기 (칸 폭의 몇 %인지) */
+.compare-list .cut-ring {
+    width: 72%;
+    margin: 0 auto;
+}
+
+/* 잼 도넛 사진 크기 (칸 폭의 몇 %인지) */
+.compare-list .cut-jam {
+    width: 66%;
+    margin: 0 auto;
+}
+
+/* 식감 비교 막대 */
+.taste {
+    margin-top: 80px;
+}
+
+.taste h3 {
+    font-size: 32px;
+}
+
+.legend {
+    display: flex;
+    gap: 24px;
+    margin: 20px 0 30px;
+}
+
+.legend span {
+    padding-left: 24px;
+    border-left: 16px solid #F0A28C;
+}
+
+.legend .jam {
+    border-left: 16px solid #C8324A;
+}
+
+.bar-list li {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 24px;
+}
+
+.bar-list strong {
+    width: 100px;
+    font-size: 24px;
+}
+
+.bars {
+    width: 100%;
+}
+
+.track {
+    display: block;
+    height: 18px;
+    margin: 6px 0;
+    border-radius: 9px;
+    background: rgba(58, 34, 24, .1);
+    overflow: hidden;
+}
+
+/* 페이지가 열리면 막대가 0에서 차오름 */
+.fill {
+    display: block;
+    height: 100%;
+    border-radius: 9px;
+    background: #F0A28C;
+    transform-origin: left;
+    animation: grow 1.5s ease-out;
+}
+
+/* 막대가 살짝 넘쳤다가 찰랑이며 제자리로 */
+@keyframes grow {
+    0% {
+        transform: scaleX(0);
+    }
+
+    70% {
+        transform: scaleX(1.06);
+    }
+
+    85% {
+        transform: scaleX(.98);
+    }
+
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+.fill.jam {
+    background: #C8324A;
+}
+
+/* 막대 길이 */
+.bar-list li:nth-child(1) .ring {
+    width: 60%;
+}
+
+.bar-list li:nth-child(1) .jam {
+    width: 85%;
+}
+
+.bar-list li:nth-child(2) .ring {
+    width: 90%;
+}
+
+.bar-list li:nth-child(2) .jam {
+    width: 60%;
+}
+
+.bar-list li:nth-child(3) .ring {
+    width: 70%;
+}
+
+.bar-list li:nth-child(3) .jam {
+    width: 90%;
+}
+
+.bar-list li:nth-child(4) .ring {
+    width: 50%;
+}
+
+.bar-list li:nth-child(4) .jam {
+    width: 95%;
+}
+
+/* 잼 3종 슬라이드 : 수업 slide-box 코드 */
+.slide-box {
+    width: 540px;
+    max-width: 100%;
+    height: 532px;
+    margin: 0 auto;
+}
+
+.slide-box ul {
+    position: relative;
+}
+
+.slide-box li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    text-align: center;
+    animation: fade 9s infinite;
+}
+
+/* 사진 높이를 똑같이 맞춤 */
+.slide-box li img {
+    width: 100%;
+    height: 432px;
+    object-fit: contain;
+}
+
+.slide-box li p {
+    margin-top: 16px;
+    font-size: 24px;
+}
+
+/* 한 장이 완전히 사라진 뒤 다음 장이 나타나게 (9초 중 3초씩) */
+@keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    28% {
+        opacity: 1;
+    }
+
+    33% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.slide-box ul li:nth-child(2) {
+    animation-delay: 3s;
+}
+
+.slide-box ul li:nth-child(3) {
+    animation-delay: 6s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* HOW I EAT : 나만의 도넛 먹는 법 카드 3장 */
+.howto-box .sub {
+    margin-bottom: 40px;
+    font-size: 24px;
+}
+
+.steps {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.steps li {
+    flex: 1;
+    padding: 40px;
+    border-radius: 20px;
+    background: #FBE7A0;
+    transition: transform .3s;
+}
+
+/* 마우스를 올리면 카드가 살짝 떠오름 */
+.steps li:hover {
+    transform: translateY(-8px);
+}
+
+.step {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: #3A2218;
+    color: #E9F89D;
+    font-size: 16px;
+}
+
+.steps h3 {
+    margin: 24px 0 12px;
+    font-size: 32px;
+    word-break: keep-all;
+}
+
+.steps p {
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+/*======== MY PICKS =========*/
+.tags {
+    display: flex;
+    gap: 16px;
+}
+
+/* 해시태그 아래 안내 문구 */
+.picks-box .hint {
+    margin-bottom: 60px;
+}
+
+.tags li {
+    padding: 14px 30px;
+    border: 3px solid #3A2218;
+    border-radius: 40px;
+    font-size: 22px;
+}
+
+/* 큰 순위 숫자 위로 사진이 겹침 */
+.num {
+    font-size: 300px;
+    line-height: 1;
+    color: #D5E68A;
+}
+
+.picks-box .row a {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 34%;
+    margin-left: -7%;
+}
+
+.picks-box .row.reverse a {
+    margin: 0 -11% 0 0;
+}
+
+.picks-box .row img {
+    width: 100%;
+}
+
+.picks-box .txt {
+    width: 50%;
+}
+
+.picks-box h3 {
+    font-size: 48px;
+    letter-spacing: -2px;
+}
+
+/* modal : 수업 코드 */
+.modal {
+    display: none;
+    position: fixed;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .8);
+    z-index: 1000;
+}
+
+.modal:target {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 600px;
+    max-width: 90%;
+    background-color: #FAF5E6;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.modal-content img {
+    width: 420px;
+    margin: 0 auto 20px;
+}
+
+.modal-content p {
+    word-break: keep-all;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 32px;
+}
+
+/* drink-box : 배경색은 화면 끝까지, 내용만 가운데로 */
+.drink-box {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: none;
+    margin: 0 -40px;
+    padding: 80px 40px;
+    background: #FBE7A0;
+}
+
+@media (min-width: 1601px) {
+    .drink-box {
+        padding-left: calc(50% - 720px);
+        padding-right: calc(50% - 720px);
+    }
+}
+
+.drink-box img {
+    width: 50%;
+    border-radius: 20px;
+}
+
+.drink-box h2 {
+    font-size: 56px;
+}
+
+.drink-box p {
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.drink-box .btn {
+    margin: 40px 0 0;
+}
+
+/*======== FOOTER =========*/
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 0 40px;
+    font-size: 14px;
+}
+
+footer ul {
+    display: flex;
+    gap: 30px;
+}
+
+/*======== 반응형 =========*/
+@media (max-width: 1200px) {
+    .steps li {
+        padding: 30px;
+    }
+
+    .steps h3 {
+        font-size: 26px;
+    }
+
+    .title {
+        font-size: 120px;
+        letter-spacing: -6px;
+    }
+
+    .big,
+    .row h3 {
+        font-size: 80px;
+        letter-spacing: -4px;
+    }
+
+    .num {
+        font-size: 220px;
+    }
+
+    .tagline {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    header,
+    main,
+    footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* 음료 영역이 화면 밖으로 넘치지 않게 */
+    .drink-box {
+        margin: 0 -20px;
+    }
+
+    .title {
+        font-size: 56px;
+        letter-spacing: -2px;
+    }
+
+    .big,
+    .row h3 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+
+    .donut {
+        margin-top: -20px;
+    }
+
+    .tagline {
+        position: relative;
+        bottom: 0;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .side-nav {
+        width: 70%;
+    }
+
+    .anatomy,
+    .compare-list,
+    .row,
+    .row.reverse,
+    .drink-box {
+        flex-direction: column;
+    }
+
+    .num {
+        font-size: 120px;
+    }
+
+    .row img,
+    .compare-list li,
+    .drink-box img,
+    .picks-box .txt {
+        width: 100%;
+    }
+
+    .picks-box .row a,
+    .picks-box .row.reverse a {
+        width: 80%;
+        margin: -60px 0 0;
+    }
+
+    .tags {
+        flex-wrap: wrap;
+    }
+
+    .slide-box {
+        height: 340px;
+    }
+
+    .slide-box li img {
+        height: 280px;
+    }
+
+    .steps {
+        flex-direction: column;
+    }
+}
