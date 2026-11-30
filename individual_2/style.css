@@ -1,0 +1,757 @@
+/*======== RESET CSS =========*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: #3A2218;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+body {
+    font-family: "Inter", "Noto Sans KR", sans-serif;
+    font-weight: 600;
+    color: #3A2218;
+    background: #E9F89D;
+}
+
+h1,
+h2,
+h3,
+strong {
+    font-weight: 600;
+}
+
+/* 설명 글은 보통 굵기 */
+p {
+    font-size: 19px;
+    font-weight: 400;
+}
+
+/* 도넛 갈라지는 부분 안내 문구는 굵게 그대로 */
+.donut-box .hint {
+    font-weight: 600;
+}
+
+/*======== HEADER : hamburger menu =========*/
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 80px;
+    padding: 0 40px;
+    background: #E9F89D;
+    z-index: 10;
+}
+
+header h1 {
+    font-size: 22px;
+}
+
+#navToggle {
+    display: none;
+}
+
+.hamburger {
+    font-size: 36px;
+    cursor: pointer;
+}
+
+/* 메뉴 : 평소엔 화면 오른쪽 밖에 있음 */
+.side-nav {
+    position: fixed;
+    top: 0;
+    left: 100%;
+    width: 30%;
+    height: 100vh;
+    padding: 120px 50px;
+    background: #FBE7A0;
+    transition: all .5s ease-in-out;
+}
+
+.side-nav li {
+    line-height: 70px;
+    border-bottom: 2px solid;
+}
+
+.side-nav a {
+    display: block;
+    font-size: 30px;
+}
+
+.side-nav a:hover {
+    color: #F0A28C;
+}
+
+/* 현재 페이지 */
+.side-nav a.on {
+    text-decoration: underline;
+}
+
+.btn-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* 체크되면(🍩 클릭) 메뉴가 들어옴 */
+#navToggle:checked~.side-nav {
+    transform: translateX(-100%);
+}
+
+/*======== MAIN =========*/
+main {
+    padding: 0 40px;
+}
+
+main>div {
+    padding-bottom: 100px;
+}
+
+/* 큰 영문 제목 */
+.big {
+    font-size: 110px;
+    letter-spacing: -6px;
+    line-height: 1;
+    padding: 40px 0;
+}
+
+.btn {
+    display: block;
+    width: 220px;
+    height: 56px;
+    margin: 40px auto 0;
+    line-height: 56px;
+    text-align: center;
+    border-radius: 28px;
+    background: #3A2218;
+    color: #E9F89D;
+    font-size: 18px;
+    transition: background .3s;
+}
+
+.btn:hover {
+    background: #F0A28C;
+    color: #3A2218;
+}
+
+.hint {
+    margin-top: 30px;
+}
+
+/* 페이지가 열릴 때 큰 제목이 아래에서 올라오며 나타남 (한 번만) */
+.title,
+.donut-box .big,
+.picks-box .big {
+    animation: rise 1s;
+}
+
+@keyframes rise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+/*======== DONUT BOX : 클릭하면 갈라지는 도넛 =========*/
+.donut-box {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.title {
+    font-size: 190px;
+    letter-spacing: -8px;
+    line-height: 1;
+    padding-top: 40px;
+}
+
+/* 사진 3장을 같은 자리에 겹쳐 놓음 */
+.donut {
+    display: block;
+    position: relative;
+    width: 765px;
+    max-width: 100%;
+    margin: -90px auto 0;
+}
+
+.donut img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: all .6s;
+}
+
+/* 통도넛은 제자리에 두어 높이를 잡고, 조각 2장만 그 위에 겹침 */
+.donut .whole {
+    position: relative;
+}
+
+/* 갈라진 조각 : 평소엔 숨어서 가운데로 모여 있음 */
+.donut .left,
+.donut .right {
+    opacity: 0;
+}
+
+.donut .left {
+    transform: translateX(14%) rotate(4deg);
+}
+
+.donut .right {
+    transform: translateX(-14%) rotate(-4deg);
+}
+
+/* 클릭(:target) → 통도넛은 사라지고 조각이 벌어짐 */
+.donut-box:target .whole {
+    opacity: 0;
+}
+
+.donut-box:target .left,
+.donut-box:target .right {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.back,
+.donut-box:target .hint {
+    display: none;
+}
+
+.donut-box:target .back {
+    display: block;
+}
+
+.tagline {
+    position: absolute;
+    left: 0;
+    bottom: 200px;
+    font-size: 36px;
+    line-height: 1.2;
+    text-align: left;
+}
+
+/*======== 글 + 사진 한 줄 (HOME · MY PICKS) =========*/
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* 사진을 반대쪽으로 */
+.row.reverse {
+    flex-direction: row-reverse;
+}
+
+.row h3 {
+    font-size: 90px;
+    letter-spacing: -5px;
+    line-height: 1;
+}
+
+.row img {
+    width: 40%;
+    transition: transform .4s;
+}
+
+/* 마우스를 올리면 사진 확대 */
+.row img:hover {
+    transform: scale(1.05);
+}
+
+
+
+
+
+
+
+
+/*======== INSIDE =========*/
+.anatomy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anatomy .donut {
+    margin: 0;
+}
+
+/* ①②③ 설명 : 갈라진 뒤에 나타남 */
+.note {
+    width: 240px;
+    text-align: left;
+    opacity: 0;
+    transition: opacity .6s;
+}
+
+.note li {
+    margin: 30px 0;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.note strong {
+    display: block;
+    font-size: 28px;
+}
+
+.donut-box:target .note {
+    opacity: 1;
+}
+
+.compare-list {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+}
+
+.compare-list strong {
+    display: block;
+    margin-top: 16px;
+    font-size: 32px;
+}
+
+/* RING vs JAM : 두 칸을 반씩 나눠 가짐 */
+.compare-list li {
+    width: 50%;
+}
+
+/* 링 도넛 사진 크기 (칸 폭의 몇 %인지) */
+.compare-list .cut-ring {
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* 잼 도넛 사진 크기 (칸 폭의 몇 %인지) */
+.compare-list .cut-jam {
+    width: 73%;
+    margin: 0 auto;
+}
+
+/* 식감 비교 막대 */
+.taste {
+    margin-top: 80px;
+}
+
+.taste h3 {
+    font-size: 32px;
+}
+
+.legend {
+    display: flex;
+    gap: 24px;
+    margin: 20px 0 30px;
+}
+
+.legend span {
+    padding-left: 24px;
+    border-left: 16px solid #F0A28C;
+}
+
+.legend .jam {
+    border-left: 16px solid #C8324A;
+}
+
+.bar-list li {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 24px;
+}
+
+.bar-list strong {
+    width: 100px;
+    font-size: 24px;
+}
+
+.bars {
+    width: 100%;
+}
+
+.track {
+    display: block;
+    height: 18px;
+    margin: 6px 0;
+    border-radius: 9px;
+    background: rgba(58, 34, 24, .1);
+}
+
+/* 페이지가 열리면 막대가 0에서 차오름 */
+.fill {
+    display: block;
+    height: 100%;
+    border-radius: 9px;
+    background: #F0A28C;
+    animation: grow 1.5s;
+}
+
+@keyframes grow {
+    0% {
+        width: 0;
+    }
+}
+
+.fill.jam {
+    background: #C8324A;
+}
+
+/* 막대 길이 */
+.bar-list li:nth-child(1) .ring {
+    width: 60%;
+}
+
+.bar-list li:nth-child(1) .jam {
+    width: 85%;
+}
+
+.bar-list li:nth-child(2) .ring {
+    width: 90%;
+}
+
+.bar-list li:nth-child(2) .jam {
+    width: 60%;
+}
+
+.bar-list li:nth-child(3) .ring {
+    width: 70%;
+}
+
+.bar-list li:nth-child(3) .jam {
+    width: 90%;
+}
+
+.bar-list li:nth-child(4) .ring {
+    width: 50%;
+}
+
+.bar-list li:nth-child(4) .jam {
+    width: 95%;
+}
+
+/* 잼 3종 슬라이드 : 수업 slide-box 코드 */
+.slide-box {
+    width: 600px;
+    max-width: 100%;
+    height: 580px;
+    margin: 0 auto;
+}
+
+.slide-box ul {
+    position: relative;
+}
+
+.slide-box li {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    text-align: center;
+    animation: fade 6s infinite;
+}
+
+/* 사진 높이를 똑같이 맞춤 */
+.slide-box li img {
+    width: 100%;
+    height: 480px;
+    object-fit: contain;
+}
+
+.slide-box li p {
+    margin-top: 16px;
+    font-size: 24px;
+}
+
+/* 한 장이 완전히 사라진 뒤 다음 장이 나타나게 (6초 중 2초씩) */
+@keyframes fade {
+    0% {
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    28% {
+        opacity: 1;
+    }
+
+    33% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.slide-box ul li:nth-child(2) {
+    animation-delay: 2s;
+}
+
+.slide-box ul li:nth-child(3) {
+    animation-delay: 4s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*======== MY PICKS =========*/
+.tags {
+    display: flex;
+    gap: 16px;
+}
+
+/* 해시태그 아래 안내 문구 */
+.picks-box .hint {
+    margin-bottom: 60px;
+}
+
+.tags li {
+    padding: 14px 30px;
+    border: 3px solid #3A2218;
+    border-radius: 40px;
+    font-size: 22px;
+}
+
+/* 큰 순위 숫자 위로 사진이 겹침 */
+.num {
+    font-size: 300px;
+    line-height: 1;
+    color: #D5E68A;
+}
+
+.picks-box .row a {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 34%;
+    margin-left: -7%;
+}
+
+.picks-box .row.reverse a {
+    margin: 0 -11% 0 0;
+}
+
+.picks-box .row img {
+    width: 100%;
+}
+
+.picks-box .txt {
+    width: 50%;
+}
+
+.picks-box h3 {
+    font-size: 48px;
+    letter-spacing: -2px;
+}
+
+/* modal : 수업 코드 */
+.modal {
+    display: none;
+    position: fixed;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .8);
+    z-index: 1000;
+}
+
+.modal:target {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 500px;
+    max-width: 90%;
+    background-color: #FAF5E6;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.modal-content img {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 32px;
+}
+
+/* drink-box */
+.drink-box {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin: 0 -40px;
+    padding: 80px 40px;
+    background: #FBE7A0;
+}
+
+.drink-box img {
+    width: 50%;
+    border-radius: 20px;
+}
+
+.drink-box h2 {
+    font-size: 56px;
+}
+
+.drink-box p {
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.drink-box .btn {
+    margin: 40px 0 0;
+}
+
+/*======== FOOTER =========*/
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 0 40px;
+    font-size: 14px;
+}
+
+footer ul {
+    display: flex;
+    gap: 30px;
+}
+
+/*======== 반응형 =========*/
+@media (max-width: 1200px) {
+    .title {
+        font-size: 120px;
+        letter-spacing: -6px;
+    }
+
+    .big,
+    .row h3 {
+        font-size: 80px;
+        letter-spacing: -4px;
+    }
+
+    .num {
+        font-size: 220px;
+    }
+
+    .tagline {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    header,
+    main,
+    footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .title {
+        font-size: 56px;
+        letter-spacing: -2px;
+    }
+
+    .big,
+    .row h3 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+
+    .donut {
+        margin-top: -20px;
+    }
+
+    .tagline {
+        position: relative;
+        bottom: 0;
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .side-nav {
+        width: 70%;
+    }
+
+    .anatomy,
+    .compare-list,
+    .row,
+    .row.reverse,
+    .drink-box {
+        flex-direction: column;
+    }
+
+    .num {
+        font-size: 120px;
+    }
+
+    .row img,
+    .compare-list li,
+    .drink-box img,
+    .picks-box .txt {
+        width: 100%;
+    }
+
+    .picks-box .row a,
+    .picks-box .row.reverse a {
+        width: 80%;
+        margin: -60px 0 0;
+    }
+
+    .tags {
+        flex-wrap: wrap;
+    }
+
+    .slide-box {
+        height: 340px;
+    }
+
+    .slide-box li img {
+        height: 280px;
+    }
+}

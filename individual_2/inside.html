@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSIDE | DOUGH, NUTS!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="wrap">
+        <header>
+            <input type="checkbox" id="navToggle">
+            <h1><a href="index.html">DOUGH, NUTS!</a></h1>
+            <label for="navToggle" class="hamburger">🍩</label>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="inside.html" class="on">INSIDE</a></li>
+                    <li><a href="picks.html">MY PICKS</a></li>
+                </ul>
+                <label for="navToggle" class="btn-close">x</label>
+            </nav>
+        </header>
+
+        <main>
+            <!-- donut-box : 도넛을 누르면 갈라지고 ①②③ 설명이 나타남 -->
+            <div class="donut-box" id="cut">
+                <h2 class="big">INSIDE THE DONUT</h2>
+                <div class="anatomy">
+                    <ul class="note">
+                        <li><strong>① 코팅</strong>핑크 아이싱과 마블 무늬</li>
+                        <li><strong>② 토핑</strong>고소한 피스타치오</li>
+                    </ul>
+                    <a href="#cut" class="donut">
+                        <img class="left" src="img/ring_open_left.webp" alt="">
+                        <img class="right" src="img/ring_open_right.webp" alt="갈라진 핑크 마블 링 도넛">
+                        <img class="whole" src="img/ring_whole.webp" alt="핑크 마블 링 도넛">
+                    </a>
+                    <ul class="note">
+                        <li><strong>③ 반죽</strong>쭉 늘어나는 쫀득한 빵 결</li>
+                    </ul>
+                </div>
+                <p class="hint">도넛을 클릭해서 잘라보세요</p>
+                <a href="#" class="btn back">다시 합치기</a>
+            </div>
+
+            <!-- compare-box : flex 로 나란히 -->
+            <div class="compare-box">
+                <h2 class="big">RING vs JAM</h2>
+                <ul class="compare-list">
+                    <li>
+                        <img class="cut-ring" src="img/cut_ring.webp" alt="글레이즈드 링 도넛 단면">
+                        <strong>링 도넛</strong>
+                        <p>가볍고 쫀득한 빵 결</p>
+                    </li>
+                    <li>
+                        <img class="cut-jam" src="img/cut_jam.webp" alt="딸기잼 도넛 단면">
+                        <strong>잼 도넛</strong>
+                        <p>폭신한 빵과 새콤한 잼</p>
+                    </li>
+                </ul>
+
+                <!-- 식감 비교 막대 : 페이지가 열리면 막대가 차오름 -->
+                <div class="taste">
+                    <h3>식감 비교</h3>
+                    <p class="legend"><span class="ring">링 도넛</span><span class="jam">잼 도넛</span></p>
+                    <ul class="bar-list">
+                        <li>
+                            <strong>단맛</strong>
+                            <div class="bars">
+                                <span class="track"><span class="fill ring"></span></span>
+                                <span class="track"><span class="fill jam"></span></span>
+                            </div>
+                        </li>
+                        <li>
+                            <strong>쫀득함</strong>
+                            <div class="bars">
+                                <span class="track"><span class="fill ring"></span></span>
+                                <span class="track"><span class="fill jam"></span></span>
+                            </div>
+                        </li>
+                        <li>
+                            <strong>폭신함</strong>
+                            <div class="bars">
+                                <span class="track"><span class="fill ring"></span></span>
+                                <span class="track"><span class="fill jam"></span></span>
+                            </div>
+                        </li>
+                        <li>
+                            <strong>촉촉함</strong>
+                            <div class="bars">
+                                <span class="track"><span class="fill ring"></span></span>
+                                <span class="track"><span class="fill jam"></span></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- jam-box : 잼 3종 단면 슬라이드 (수업 slide-box) -->
+            <div class="jam-box">
+                <h2 class="big">THREE JAMS</h2>
+                <div class="slide-box">
+                    <ul>
+                        <li><img src="img/cut_raspberry.webp" alt="라즈베리잼 도넛 단면"><p>라즈베리 — 새콤하고 씨가 톡톡</p></li>
+                        <li><img src="img/cut_jam.webp" alt="딸기잼 도넛 단면"><p>딸기 — 달콤하고 과육이 씹힘</p></li>
+                        <li><img src="img/cut_blueberry.webp" alt="블루베리잼 도넛 단면"><p>블루베리 — 진하고 통열매가 가득</p></li>
+                    </ul>
+                </div>
+                <a href="picks.html" class="btn">나의 취향 보기</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; DOUGH, NUTS! 2026.</p>
+            <ul>
+                <li><a href="#">Back to top</a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+
+</html>
