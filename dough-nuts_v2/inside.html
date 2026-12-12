@@ -53,16 +53,23 @@
                     <input type="checkbox" id="x1" class="answer miss">
                     <input type="checkbox" id="x2" class="answer miss">
                     <input type="checkbox" id="hint" class="answer">
+                    <!-- STAGE 3 한 입 먹기 : 처음엔 bite0 (아직 안 먹음) 이 골라져 있고, 누를 때마다 한 입씩 -->
+                    <input type="radio" name="bite" id="bite0" class="answer" checked>
+                    <input type="radio" name="bite" id="bite1" class="answer">
+                    <input type="radio" name="bite" id="bite2" class="answer">
+                    <input type="radio" name="bite" id="bite3" class="answer">
 
                     <!-- 진행 단계 -->
                     <ol class="stage-bar">
                         <li class="s1">STAGE 1 · 가르기</li>
                         <li class="s2">STAGE 2 · 찾기</li>
-                        <li class="s3">STAGE 3 · 완료</li>
+                        <li class="s3">STAGE 3 · 한 입</li>
+                        <li class="s4">STAGE 4 · 완료</li>
                     </ol>
 
                     <p class="mission m1">도넛을 반으로 가를 식기를 골라 주세요</p>
                     <p class="mission m2">동그라미 중 진짜 재료(토핑 · 코팅 · 반죽) 3곳을 찾아 주세요 <span class="count"></span></p>
+                    <p class="mission m3">도넛을 눌러 세 입 만에 다 먹어 보세요</p>
 
                     <!-- 실패 메시지 -->
                     <p class="fail fail-fork">포크로 찔렀더니 구멍만 숭숭 났어요! 다른 식기를 골라 보세요.</p>
@@ -137,16 +144,37 @@
                         </li>
                     </ul>
 
-                    <!-- 완료 -->
-                    <div class="clear">
-                        <p class="stamp">탐험 완료!</p>
-                        <!-- 실수 · 힌트 사용에 따라 등급이 하나만 보임 -->
-                        <p class="rank r-perfect">🏅 완벽한 탐험가<span>실수도 힌트도 없이 재료 3가지를 모두 찾았어요!</span></p>
-                        <p class="rank r-good">🥈 꼼꼼한 탐험가<span>힌트를 살짝 빌려서 재료 3가지를 모두 찾았어요.</span></p>
-                        <p class="rank r-ok">🍩 열정 탐험가<span>실수 <span class="miss-count"></span>번! 그래도 끝까지 모두 찾아냈어요.</span></p>
-                        <div class="clear-btns">
-                            <button type="reset" class="btn">다시 도전하기</button>
-                            <a href="#guide" class="btn">잼 알아보기</a>
+                    <!-- STAGE 3 한 입 먹기 + 완료 : 재료를 다 찾으면 나타남 (세 입 다 먹으면 완료가 이어서 보임) -->
+                    <div class="finale">
+                        <div class="eat-box">
+                            <div class="eat-ask">
+                                <h3>다 찾았으니, 먹어 볼까요?</h3>
+                                <p class="eat-hint">도넛을 눌러 한 입씩 먹어 보세요</p>
+                            </div>
+                            <!-- 먹을 때마다 질문 자리에 한 줄이 바뀌어 나옴 -->
+                            <p class="eat-msg e-1">냠! 바삭하고 쫀득해요. 한 입 더?</p>
+                            <p class="eat-msg e-2">피스타치오가 고소해요. 마지막 한 입!</p>
+                            <p class="eat-msg e-3">남김없이 다 먹었어요! 🍩</p>
+                            <div class="eat">
+                                <img src="img/ring_whole.webp" alt="재료를 다 찾은 핑크 마블 링 도넛">
+                                <!-- 지금 먹을 차례인 한 입만 눌림 -->
+                                <label for="bite1" class="eat-tap t1" title="한 입"></label>
+                                <label for="bite2" class="eat-tap t2" title="두 입"></label>
+                                <label for="bite3" class="eat-tap t3" title="세 입"></label>
+                            </div>
+                        </div>
+
+                        <!-- 완료 -->
+                        <div class="clear">
+                            <p class="stamp">탐험 완료!</p>
+                            <!-- 실수 · 힌트 사용에 따라 등급이 하나만 보임 -->
+                            <p class="rank r-perfect">🏅 완벽한 탐험가<span>실수도 힌트도 없이 재료 3가지를 모두 찾았어요!</span></p>
+                            <p class="rank r-good">🥈 꼼꼼한 탐험가<span>힌트를 살짝 빌려서 재료 3가지를 모두 찾았어요.</span></p>
+                            <p class="rank r-ok">🍩 열정 탐험가<span>실수 <span class="miss-count"></span>번! 그래도 끝까지 모두 찾아냈어요.</span></p>
+                            <div class="clear-btns">
+                                <button type="reset" class="btn">다시 도전하기</button>
+                                <a href="#guide" class="btn">잼 알아보기</a>
+                            </div>
                         </div>
                     </div>
 

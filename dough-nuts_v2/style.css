@@ -810,7 +810,8 @@ button:focus-visible,
 }
 
 #t-knife:checked~.stage-bar .s1,
-#f1:checked~#f2:checked~#f3:checked~.stage-bar .s2 {
+#f1:checked~#f2:checked~#f3:checked~.stage-bar .s2,
+#f1:checked~#f2:checked~#f3:checked~#bite3:checked~.stage-bar .s3 {
     color: #3A2218;
     border-bottom-color: rgba(58, 34, 24, .2);
     background: none;
@@ -830,6 +831,135 @@ button:focus-visible,
 
 #t-knife:checked~.m2 {
     display: block;
+}
+
+/* STAGE 3 안내 : 재료를 다 찾으면 보이고, 이름을 맞히면 사라짐 */
+.m3 {
+    display: none;
+}
+
+#f1:checked~#f2:checked~#f3:checked~.m3 {
+    display: block;
+}
+
+#f1:checked~#f2:checked~#f3:checked~#bite3:checked~.m3 {
+    display: none;
+}
+
+/* STAGE 3 · 4 : 별점 + 완료를 담는 판 (재료를 다 찾으면 보임) */
+.finale {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#f1:checked~#f2:checked~#f3:checked~.finale {
+    display: block;
+    animation: slide-in .5s cubic-bezier(.2, .8, .3, 1);
+}
+
+.eat-ask h3 {
+    font-size: 32px;
+}
+
+.eat-hint {
+    margin-top: 6px;
+    color: #8A5A44;
+}
+
+/* STAGE 3 : 누를 때마다 도넛 가장자리에 한 입 자국이 생김 */
+.eat {
+    position: relative;
+    width: 280px;
+    margin: 14px auto 8px;
+}
+
+.eat img {
+    display: block;
+    width: 100%;
+    transition: transform .2s;
+}
+
+.eat:hover img {
+    transform: scale(1.04) rotate(-3deg);
+}
+
+/* 한 입 자국 : 동그라미 세 개만큼 도넛을 지워서 이빨 자국 모양 */
+#bite1:checked~.finale .eat img {
+    mask-image: radial-gradient(ellipse 15% 19% at 81.4% 15.4%, transparent 96%, #000 100%),
+        radial-gradient(ellipse 10% 12.7% at 69.3% 6.3%, transparent 96%, #000 100%),
+        radial-gradient(ellipse 10% 12.7% at 91.4% 32.6%, transparent 96%, #000 100%);
+    mask-composite: intersect;
+}
+
+#bite2:checked~.finale .eat img {
+    mask-image: radial-gradient(ellipse 15% 19% at 81.4% 15.4%, transparent 96%, #000 100%),
+        radial-gradient(ellipse 10% 12.7% at 69.3% 6.3%, transparent 96%, #000 100%),
+        radial-gradient(ellipse 10% 12.7% at 91.4% 32.6%, transparent 96%, #000 100%),
+        radial-gradient(ellipse 15% 19% at 3.6% 52.5%, transparent 96%, #000 100%),
+        radial-gradient(ellipse 10% 12.7% at 7.9% 34.4%, transparent 96%, #000 100%),
+        radial-gradient(ellipse 10% 12.7% at 9.3% 71.5%, transparent 96%, #000 100%);
+    mask-composite: intersect;
+}
+
+/* 먹을 때마다 도넛이 냠 하고 흔들림 (단계마다 이름이 달라야 다시 움직임) */
+#bite1:checked~.finale .eat img {
+    animation: chomp1 .35s;
+}
+
+#bite2:checked~.finale .eat img {
+    animation: chomp2 .35s;
+}
+
+@keyframes chomp1 {
+    40% { transform: scale(.92) rotate(6deg); }
+}
+
+@keyframes chomp2 {
+    40% { transform: scale(.92) rotate(-6deg); }
+}
+
+/* 눌리는 판 : 지금 차례인 한 입만 보임 */
+.eat-tap {
+    display: none;
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#bite0:checked~.finale .t1,
+#bite1:checked~.finale .t2,
+#bite2:checked~.finale .t3 {
+    display: block;
+}
+
+#bite1:focus-visible~.finale .eat,
+#bite2:focus-visible~.finale .eat,
+#bite0:focus-visible~.finale .eat {
+    outline: 3px solid #3A2218;
+    outline-offset: 6px;
+    border-radius: 50%;
+}
+
+.eat-msg {
+    display: none;
+    font-weight: 600;
+}
+
+#bite1:checked~.finale .e-1,
+#bite2:checked~.finale .e-2,
+#bite3:checked~.finale .e-3 {
+    display: block;
+    animation: rise .4s backwards;
+}
+
+/* 세 입 다 먹으면 도넛과 질문은 사라지고 완료가 이어서 보임 */
+#bite3:checked~.finale .eat,
+#bite1:checked~.finale .eat-ask,
+#bite2:checked~.finale .eat-ask,
+#bite3:checked~.finale .eat-ask {
+    display: none;
 }
 
 /* 찾은 재료 막대 · 타이머 막대 (자른 뒤에만 보임) */
@@ -1254,7 +1384,7 @@ button:focus-visible,
     margin-top: 20px;
 }
 
-#f1:checked~#f2:checked~#f3:checked~.clear {
+#f1:checked~#f2:checked~#f3:checked~#bite3:checked~.finale .clear {
     display: block;
 }
 
@@ -1273,17 +1403,17 @@ button:focus-visible,
 }
 
 .r-perfect,
-#hint:checked~.clear .r-good,
-#x1:checked~.clear .r-ok,
-#x2:checked~.clear .r-ok {
+#hint:checked~.finale .clear .r-good,
+#x1:checked~.finale .clear .r-ok,
+#x2:checked~.finale .clear .r-ok {
     display: block;
 }
 
-#hint:checked~.clear .r-perfect,
-#x1:checked~.clear .r-perfect,
-#x2:checked~.clear .r-perfect,
-#x1:checked~.clear .r-good,
-#x2:checked~.clear .r-good {
+#hint:checked~.finale .clear .r-perfect,
+#x1:checked~.finale .clear .r-perfect,
+#x2:checked~.finale .clear .r-perfect,
+#x1:checked~.finale .clear .r-good,
+#x2:checked~.finale .clear .r-good {
     display: none;
 }
 
@@ -1342,7 +1472,7 @@ button:focus-visible,
 }
 
 /* 다 찾으면 축하 스프링클이 떨어짐 */
-#f1:checked~#f2:checked~#f3:checked~.sprinkles span {
+#f1:checked~#f2:checked~#f3:checked~#bite3:checked~.sprinkles span {
     animation-name: drop;
 }
 
@@ -1398,7 +1528,8 @@ button:focus-visible,
 
 .stage-bar .s1,
 #t-knife:checked~.stage-bar .s2,
-#f1:checked~#f2:checked~#f3:checked~.stage-bar .s3 {
+#f1:checked~#f2:checked~#f3:checked~.stage-bar .s3,
+#f1:checked~#f2:checked~#f3:checked~#bite3:checked~.stage-bar .s4 {
     border-bottom-color: #3A2218;
     background: none;
     color: #3A2218;
@@ -1573,7 +1704,7 @@ button:focus-visible,
         margin-top: 20px;
     }
 
-    #f1:checked~#f2:checked~#f3:checked~.clear {
+    #f1:checked~#f2:checked~#f3:checked~.finale {
         grid-column: 2;
         grid-row: 1 / span 12;
         align-self: center;
@@ -3327,4 +3458,150 @@ footer {
     .donut.roll {
         animation-delay: 0s;
     }
+}
+
+/*======== PC 메뉴 (GNB) =========*/
+/* 넓은 화면 : 🍩 메뉴 버튼 대신 헤더 오른쪽에 메뉴를 바로 보여줌 (좁은 화면은 그대로 🍩 옆 메뉴) */
+@media (min-width: 1101px) {
+    .hamburger,
+    .btn-close {
+        display: none;
+    }
+
+    .side-nav,
+    #navToggle:checked~.side-nav {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 0;
+        background: none;
+        visibility: visible;
+        transform: none;
+        transition: none;
+    }
+
+    .side-nav ul {
+        display: flex;
+        gap: 44px;
+    }
+
+    .side-nav li {
+        border-bottom: none;
+        line-height: normal;
+    }
+
+    .side-nav a {
+        padding: 6px 0;
+        border-bottom: 2px solid transparent;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition: color .3s, border-color .3s;
+    }
+
+    .side-nav a:hover {
+        border-color: #C8324A;
+        color: #C8324A;
+    }
+
+    /* 지금 있는 페이지는 진한 밑줄 */
+    .side-nav a.on {
+        border-color: #3A2218;
+        text-decoration: none;
+    }
+}
+
+/*======== 텍스트 위계 (넓은 화면) =========*/
+/* 1 히어로 190px · 2 구간 제목 88px · 3 작은 구간 제목 64px · 4 카드 제목 32px / 작은 카드 제목 24px
+   5 리드 문장 24px · 6 본문 20px / 보조 설명 18px · 7 라벨 16px · 버튼 18px */
+@media (min-width: 1101px) {
+    /* 2 구간 제목 : 모든 구간 같은 크기 */
+    main .big,
+    .lab-box .big,
+    .picks-box .big {
+        font-size: 88px;
+    }
+
+    /* 4 카드 제목 (큰 카드) */
+    .steps h3,
+    .result h3,
+    .eat-ask h3,
+    .compare-list strong {
+        font-size: 32px;
+    }
+
+    .drink-card h3 {
+        font-size: 36px;
+    }
+
+    /* 4 카드 제목 (작은 카드) */
+    .fact-front h3,
+    .pick-card strong,
+    .compare-table caption,
+    .taste h3,
+    .records strong.open {
+        font-size: 24px;
+    }
+
+    /* 5 구간 제목 아래 리드 문장 */
+    main .sub,
+    .lab-box .sub {
+        font-size: 24px;
+    }
+
+    /* 6 본문 */
+    .why-card p,
+    .compare-list p,
+    .fact-back p,
+    .result .txt p,
+    .eat-hint,
+    .picks-box .hint,
+    .slide-box p,
+    .slide-box ul li p {
+        font-size: 20px;
+    }
+
+    .result .txt .pair {
+        font-size: 18px;
+    }
+
+    /* 7 버튼 */
+    .btn,
+    button.btn {
+        font-size: 18px;
+    }
+}
+
+/* 좁은 PC (1101 ~ 1279px) : INSIDE 설명은 한 단계 작게 해서 완료 화면까지 한 화면에 */
+@media (min-width: 1101px) and (max-width: 1279px) {
+    .lab-box .sub {
+        font-size: 20px;
+    }
+
+    /* 오른쪽 판이 낮아서 먹을 도넛도 작게 하고, 판 안쪽 위에서부터 */
+    .eat {
+        width: 170px;
+    }
+
+    #f1:checked~#f2:checked~#f3:checked~.finale {
+        align-self: start;
+        margin-top: 60px;
+    }
+}
+
+/* 한 입 먹기 아래 완료 내용은 가운데 정렬 */
+.finale .clear {
+    margin-top: 14px;
+    text-align: center;
+}
+
+/* 한 입 먹을 때 나오는 한 줄 : 질문과 같은 높이라서 도넛이 들썩이지 않음 */
+.finale .eat-msg {
+    padding: 18px 0;
+    font-size: 26px;
+    line-height: 36px;
+}
+
+.finale .e-3 {
+    padding: 0;
 }
