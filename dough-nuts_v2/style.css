@@ -2269,11 +2269,11 @@ button:focus-visible,
 }
 
 .r-aa { background: #FBE2B8; }
-.r-ab { background: #FBD5D9; }
-.r-ac { background: #FFF1D6; }
-.r-ba { background: #D3F1E4; }
-.r-bb { background: #FCD9E6; }
-.r-bc { background: #F6E0E6; }
+.r-ab { background: #DCE2F7; }
+.r-ac { background: #F8EBD6; }
+.r-ba { background: #DCEBC4; }
+.r-bb { background: #EEE6FA; }
+.r-bc { background: #EBDDD2; }
 .r-ca { background: #EEDCCB; }
 .r-cb { background: #F1DCD3; }
 .r-cc { background: #FFF0C7; }
@@ -2393,24 +2393,6 @@ button:focus-visible,
     100% {
         opacity: 1;
         transform: translate(0, 0);
-    }
-}
-/* 여백이 많은 사진(바닐라 잼 · 핑크 피스타치오)은 다른 결과와 크기를 맞춤 */
-.r-ac img,
-.r-bc img {
-    transform: scale(1.35);
-    animation-name: roll-in-big;
-}
-
-@keyframes roll-in-big {
-    0% {
-        opacity: 0;
-        transform: translate(0, -40px) rotate(-30deg) scale(1.35);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translate(0, 0) rotate(0) scale(1.35);
     }
 }
 
