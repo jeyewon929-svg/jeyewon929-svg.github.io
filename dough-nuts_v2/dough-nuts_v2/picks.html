@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PICKS | DOUGH, NUTS!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="wrap">
+        <header>
+            <input type="checkbox" id="navToggle">
+            <h1><a href="index.html">DOUGH, NUTS!</a></h1>
+            <label for="navToggle" class="hamburger">🍩</label>
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="inside.html">INSIDE</a></li>
+                    <li><a href="picks.html" class="on">MY PICKS</a></li>
+                </ul>
+                <label for="navToggle" class="btn-close">&times;</label>
+            </nav>
+        </header>
+
+        <main>
+            <!-- picks-box : 사진을 누르면 모달창이 열림 -->
+            <div class="picks-box pick">
+                <p class="label">01 · PICK 나의 추천</p>
+                <h2 class="big">MY PICKS</h2>
+                <!-- 나의 음료 조합 : 제목 바로 아래 (누르는 카드가 아님) -->
+                <div class="drink-card">
+                    <img src="img/drink_pair.webp" alt="딸기 도넛과 딸기 라떼">
+                    <div class="txt">
+                        <p class="drink-tag">MY PAIRING</p>
+                        <h3>나의 음료 조합</h3>
+                        <p class="combo">딸기 도넛 + 딸기 라떼</p>
+                        <p>우유가 단맛을 부드럽게 눌러줘요.</p>
+                    </div>
+                </div>
+
+                <p class="hint">도넛을 눌러 추천 이유를 확인해 보세요</p>
+
+                <!-- 추천 도넛 3개 : 같은 모양 카드, 카드 전체가 눌림 -->
+                <div class="pick-grid">
+                    <a href="#modal1" class="pick-card">
+                        <img src="img/pick_glazed.webp" alt="글레이즈드 링 도넛">
+                        <span class="num">01</span>
+                        <strong>글레이즈드</strong>
+                        <span class="desc">얇은 설탕 코팅이 바삭하게 깨지는 기본 맛.</span>
+                        <span class="pick-bottom">
+                            <span class="pick-tag">#얇은 코팅</span>
+                            <span class="more">자세히 보기 +</span>
+                        </span>
+                    </a>
+                    <a href="#modal2" class="pick-card">
+                        <img src="img/pick_sprinkle.webp" alt="핑크 스프링클 링 도넛">
+                        <span class="num">02</span>
+                        <strong>핑크 스프링클</strong>
+                        <span class="desc">딸기 아이싱에 알록달록 스프링클이 톡톡.</span>
+                        <span class="pick-bottom">
+                            <span class="pick-tag">#쫀득한 반죽</span>
+                            <span class="more">자세히 보기 +</span>
+                        </span>
+                    </a>
+                    <a href="#modal3" class="pick-card">
+                        <img src="img/s_cruller.webp" alt="초코 크룰러 도넛">
+                        <span class="num">03</span>
+                        <strong>초코 크룰러</strong>
+                        <span class="desc">결결이 꼬인 반죽에 초코를 반만 입혔어요.</span>
+                        <span class="pick-bottom">
+                            <span class="pick-tag">#독특한 모양</span>
+                            <span class="more">자세히 보기 +</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div id="modal1" class="modal">
+                    <div class="modal-content">
+                        <a href="#close" class="close-btn">&times;</a>
+                        <img src="img/pick_glazed.webp" alt="글레이즈드 링 도넛 큰 이미지">
+                        <p>01 글레이즈드 : 얇은 설탕 코팅이 감싸져 있는 기본 맛.</p>
+                        <p>추천 이유 : <strong>얇은 코팅</strong>이라 부담 없이 자꾸 손이 가요.</p>
+                        <div class="modal-nav">
+                            <a href="#modal3">← 이전</a>
+                            <a href="#modal2">다음 →</a>
+                        </div>
+                    </div>
+                </div>
+                <div id="modal2" class="modal">
+                    <div class="modal-content">
+                        <a href="#close" class="close-btn">&times;</a>
+                        <img src="img/pick_sprinkle.webp" alt="핑크 스프링클 링 도넛 큰 이미지">
+                        <p>02 핑크 스프링클 : 딸기 아이싱에 알록달록 스프링클이 톡톡 씹혀요.</p>
+                        <p>추천 이유 : 보기만 해도 <strong>신나는 색</strong>이라 기분 전환이 필요할 때 딱이에요.</p>
+                        <div class="modal-nav">
+                            <a href="#modal1">← 이전</a>
+                            <a href="#modal3">다음 →</a>
+                        </div>
+                    </div>
+                </div>
+                <div id="modal3" class="modal">
+                    <div class="modal-content">
+                        <a href="#close" class="close-btn">&times;</a>
+                        <img src="img/s_cruller.webp" alt="초코 크룰러 도넛 큰 이미지">
+                        <p>03 초코 크룰러 : 꼬인 결 사이로 바삭하고 가볍게 부서져요.</p>
+                        <p>추천 이유 : 반은 꿀 글레이즈, 반은 초코라 <strong>한 개로 두 가지 맛</strong>이에요.</p>
+                        <div class="modal-nav">
+                            <a href="#modal2">← 이전</a>
+                            <a href="#modal1">다음 →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- eat-box : HOW I EAT 고른 도넛 + 음료를 더 맛있게 먹는 나만의 방법 (한 화면 구간으로 분리) -->
+            <div class="eat-box pick">
+                <p class="part-no">HOW I EAT</p>
+                <h3 class="part-title">나만의 먹는 방법</h3>
+                <p class="part-desc">알게 된 걸로 더 맛있게 먹는 나만의 방법</p>
+                <ol class="steps">
+                    <li>
+                        <span class="step">STEP 01</span>
+                        <h3>반으로 가르기</h3>
+                        <p>손으로 살살 갈라서 잼이 쭉 늘어나는 모습부터 구경해요.</p>
+                    </li>
+                    <li>
+                        <span class="step">STEP 02</span>
+                        <h3>가운데부터 한 입</h3>
+                        <p>잼이 가장 많은 가운데를 먼저 먹어야 끝까지 촉촉해요.</p>
+                    </li>
+                    <li>
+                        <span class="step">STEP 03</span>
+                        <h3>라떼 한 모금</h3>
+                        <p>단맛이 진해질 때쯤 딸기 라떼로 입안을 산뜻하게 정리해요.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- find-box : 가운데 카드 하나에서 질문 → 질문 → 결과 순서로 (라디오 버튼 + :checked 로만 동작) -->
+            <div class="tab-box play" id="find">
+                <p class="label">02 · PLAY 직접 해보기</p>
+                <h2 class="big">FIND YOURS</h2>
+                <p class="sub">질문 두 개로 나에게 맞는 도넛과 어울리는 음료 조합을 찾아보세요</p>
+                <form>
+
+                    <!-- 답을 저장하는 라디오 버튼 (화면에서는 숨김) -->
+                    <input type="radio" name="q1" id="q1a" class="answer">
+                    <input type="radio" name="q1" id="q1b" class="answer">
+                    <input type="radio" name="q1" id="q1c" class="answer">
+                    <!-- "이전 질문" 을 누르면 이 칸이 골라져서 Q1 답이 비워짐 -->
+                    <input type="radio" name="q1" id="q1none" class="answer">
+                    <input type="radio" name="q2" id="q2a" class="answer">
+                    <input type="radio" name="q2" id="q2b" class="answer">
+                    <input type="radio" name="q2" id="q2c" class="answer">
+
+                    <div class="quiz">
+                        <div class="question q1">
+                            <p class="q-no">QUESTION 1 / 2</p>
+                            <span class="progress"><span></span></span>
+                            <h3>도넛을 고를 때 가장 먼저 보는 건?</h3>
+                            <div class="choices">
+                                <label for="q1a"><span class="key">A</span>✨ 반짝이는 코팅</label>
+                                <label for="q1b"><span class="key">B</span>🎨 예쁜 색깔</label>
+                                <label for="q1c"><span class="key">C</span>🍩 독특한 모양</label>
+                            </div>
+                        </div>
+
+                        <div class="question q2">
+                            <p class="q-no">QUESTION 2 / 2</p>
+                            <span class="progress"><span></span></span>
+                            <h3>도넛이랑 같이 마시고 싶은 음료는?</h3>
+                            <div class="choices">
+                                <label for="q2a"><span class="key">A</span>☕ 아메리카노</label>
+                                <label for="q2b"><span class="key">B</span>🍓 딸기 라떼</label>
+                                <label for="q2c"><span class="key">C</span>🥛 시원한 우유</label>
+                            </div>
+                            <label for="q1none" class="prev-btn">← 이전 질문</label>
+                        </div>
+
+                        <div class="result r-aa">
+                            <img src="img/pick_glazed.webp" alt="글레이즈드 링 도넛">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 반짝반짝 기본파</span>
+                                <h3>글레이즈드</h3>
+                                <p><strong>얇은 설탕 코팅</strong>이 바삭하게 깨지는 기본 중의 기본. 반짝이는 코팅을 먼저 보는 당신에게 딱이에요.</p>
+                                <p class="pair">☕ 어울리는 음료 : 아메리카노 — 쌉쌀함이 단맛을 깔끔하게 잡아줘요</p>
+                                <div class="result-btns">
+                                    <a href="#modal1" class="btn">자세히 보기</a>
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result r-ab">
+                            <img src="img/jam_pink_ball.webp" alt="핑크 설탕을 입힌 딸기잼 볼 도넛">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 반짝 딸기파</span>
+                                <h3>핑크 슈거 볼</h3>
+                                <p>반짝이는 핑크 설탕 속에 <strong>딸기잼</strong>이 가득. 한 입 베어 물면 잼이 톡 터져요.</p>
+                                <p class="pair">🍓 어울리는 음료 : 딸기 라떼 — 잼과 라떼가 함께 상큼해져요</p>
+                                <div class="result-btns">
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result r-ac">
+                            <img src="img/jam_whole.webp" alt="바닐라 코팅 딸기잼 도넛">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 달콤 촉촉파</span>
+                                <h3>바닐라 잼 도넛</h3>
+                                <p><strong>하얀 바닐라 코팅</strong>에 분홍 줄무늬, 속에는 딸기잼. 반짝이면서도 부드러운 맛이에요.</p>
+                                <p class="pair">🥛 어울리는 음료 : 시원한 우유 — 바닐라와 우유는 언제나 찰떡이에요</p>
+                                <div class="result-btns">
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result r-ba">
+                            <img src="img/coating_mint.webp" alt="민트 코팅 초코 줄무늬 링 도넛">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 산뜻 민트파</span>
+                                <h3>민트 초코 링</h3>
+                                <p>시원한 <strong>민트색 코팅</strong>에 초코 줄무늬. 색부터 산뜻한 도넛이 당신 스타일이에요.</p>
+                                <p class="pair">☕ 어울리는 음료 : 아메리카노 — 민트 초코의 단맛을 깔끔하게 정리해요</p>
+                                <div class="result-btns">
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result r-bb">
+                            <img src="img/pick_sprinkle.webp" alt="핑크 스프링클 링 도넛">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 알록달록 파티파</span>
+                                <h3>핑크 스프링클</h3>
+                                <p>딸기 아이싱에 <strong>알록달록 스프링클</strong>이 톡톡. 보기만 해도 기분이 좋아지는 도넛이에요.</p>
+                                <p class="pair">🍓 어울리는 음료 : 딸기 라떼 — 우유가 단맛을 부드럽게 감싸줘요</p>
+                                <div class="result-btns">
+                                    <a href="#modal2" class="btn">자세히 보기</a>
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result r-bc">
+                            <img src="img/ring_whole.webp" alt="핑크 코팅 피스타치오 링 도넛">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 핑크 고소파</span>
+                                <h3>핑크 피스타치오 링</h3>
+                                <p>분홍 코팅에 <strong>고소한 피스타치오</strong>를 듬뿍. 예쁜 색에 씹는 맛까지 챙긴 당신이에요.</p>
+                                <p class="pair">🥛 어울리는 음료 : 시원한 우유 — 피스타치오의 고소함이 더 살아나요</p>
+                                <div class="result-btns">
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result r-ca">
+                            <img src="img/s_cruller.webp" alt="초코 크룰러 도넛">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 개성 만점 탐험가</span>
+                                <h3>초코 크룰러</h3>
+                                <p>결결이 꼬인 반죽에 <strong>초코를 반만</strong> 입혔어요. 한 개로 두 가지 맛을 즐기는 독특한 도넛이에요.</p>
+                                <p class="pair">☕ 어울리는 음료 : 아메리카노 — 진한 초코와 커피는 잘 어울려요</p>
+                                <div class="result-btns">
+                                    <a href="#modal3" class="btn">자세히 보기</a>
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result r-cb">
+                            <img src="img/shape_bear.webp" alt="리본을 단 곰돌이 모양 초코 도넛">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 귀염 뽀짝파</span>
+                                <h3>곰돌이 도넛</h3>
+                                <p><strong>동그란 귀</strong>에 분홍 리본까지. 먹기 아까울 만큼 귀여운 도넛을 고른 당신이에요.</p>
+                                <p class="pair">🍓 어울리는 음료 : 딸기 라떼 — 분홍 리본과 색까지 맞춰 봐요</p>
+                                <div class="result-btns">
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result r-cc">
+                            <img src="img/cut_cream.webp" alt="커스터드 크림 도넛 단면">
+                            <div class="txt">
+                                <span class="step">YOUR DONUT · 속이 궁금한 탐험가</span>
+                                <h3>크림 가득 도넛</h3>
+                                <p>겉은 소박하지만 반으로 가르면 <strong>바닐라 크림</strong>이 가득. 겉보다 속이 특별한 도넛이에요.</p>
+                                <p class="pair">🥛 어울리는 음료 : 시원한 우유 — 크림의 부드러움을 그대로 이어줘요</p>
+                                <div class="result-btns">
+                                    <button type="reset" class="btn line">다시 하기</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <a href="index.html" class="btn">첫 화면으로</a>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>&copy; DOUGH, NUTS! 2026.</p>
+            <ul>
+                <li><a href="#">Back to top</a></li>
+            </ul>
+        </footer>
+
+        <!-- 스크롤 안내 : 화면 오른쪽에 고정 (내려도 같은 자리, 누르는 곳 아님) -->
+        <p class="scroll-hint" aria-hidden="true">SCROLL<span class="scroll-arrow">↓</span></p>
+    </div>
+</body>
+
+</html>
