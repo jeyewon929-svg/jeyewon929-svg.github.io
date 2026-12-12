@@ -1722,6 +1722,16 @@ button:focus-visible,
         visibility: hidden;
     }
 
+    /* 갈라진 도넛이 먼저 빨리 사라진 뒤에 먹기 판이 들어옴 (겹치지 않게) */
+    #f1:checked~#f2:checked~#f3:checked~.specimen .half {
+        opacity: 0;
+        transition: opacity .25s, visibility 0s .25s;
+    }
+
+    #f1:checked~#f2:checked~#f3:checked~.finale {
+        animation: slide-in .5s .25s cubic-bezier(.2, .8, .3, 1) backwards;
+    }
+
     .clear .clear-btns {
         justify-content: center;
     }
