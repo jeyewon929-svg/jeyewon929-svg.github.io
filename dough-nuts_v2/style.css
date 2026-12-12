@@ -63,8 +63,9 @@ header h1 {
     font-size: 22px;
 }
 
-/* 메뉴 체크박스 : 화면에서만 숨기고 키보드(Tab → Space)로는 열 수 있게 */
-#navToggle {
+/* 메뉴 체크박스 · 게임/테스트 라디오 버튼 : 화면에서만 숨기고 키보드(Tab → Space)로는 고를 수 있게 */
+#navToggle,
+.answer {
     position: absolute;
     opacity: 0;
     pointer-events: none;
@@ -127,6 +128,15 @@ main {
     padding: 0 40px;
 }
 
+/* 좁은 PC 화면 : 오른쪽 아래 SCROLL 안내와 내용이 겹치지 않게 양옆 여백을 넓힘 */
+@media (min-width: 1101px) and (max-width: 1739px) {
+    main>div:not(.donut-box) {
+        padding-left: 70px;
+        padding-right: 70px;
+    }
+}
+
+
 /* 구간과 구간 사이 여백 + 넓은 화면에서 내용을 가운데로 모음 */
 main>div {
     max-width: 1520px;
@@ -142,20 +152,6 @@ main>div {
     letter-spacing: -6px;
     line-height: 1;
     padding: 40px 0;
-}
-
-.btn {
-    display: block;
-    width: 220px;
-    margin: 40px auto 0;
-    text-align: center;
-    font-size: 18px;
-}
-
-/* <button> 으로 만든 버튼 (다시 하기) 기본 모양 지우기 */
-button.btn {
-    font-family: inherit;
-    font-weight: 600;
 }
 
 .hint {
@@ -254,8 +250,6 @@ button.btn {
 
 /*======== 버튼 : 누를 수 있는 것은 모두 반투명 흰색(60%) 알약 + 그림자 (사이트 공통) =========*/
 .btn,
-.btn.line,
-button.btn,
 .choices label,
 .tools label,
 .taste-btn,
@@ -269,13 +263,22 @@ button.btn,
     transition: transform .3s, box-shadow .3s, background .3s;
 }
 
-/* 메인 버튼 : 알약 크기 */
-.btn,
-.btn.line,
-button.btn {
+/* 메인 버튼 : 가운데 놓인 알약 */
+.btn {
+    display: block;
+    width: 220px;
     height: 60px;
+    margin: 40px auto 0;
     border-radius: 30px;
+    text-align: center;
+    font-size: 18px;
     line-height: 60px;
+}
+
+/* <button> 으로 만든 버튼 (다시 하기) : 글꼴을 다른 버튼과 같게 */
+button.btn {
+    font-family: inherit;
+    font-weight: 600;
 }
 
 .choices label,
@@ -287,7 +290,6 @@ button.btn {
 
 /* 마우스를 올리면 살짝 떠오르고 그림자가 커짐 */
 .btn:hover,
-.btn.line:hover,
 .choices label:hover,
 .tools label:hover,
 .taste-btn:hover,
@@ -315,9 +317,15 @@ button:focus-visible,
 #q1a:focus-visible~.quiz label[for="q1a"],
 #q1b:focus-visible~.quiz label[for="q1b"],
 #q1c:focus-visible~.quiz label[for="q1c"],
+#q1d:focus-visible~.quiz label[for="q1d"],
 #q2a:focus-visible~.quiz label[for="q2a"],
 #q2b:focus-visible~.quiz label[for="q2b"],
 #q2c:focus-visible~.quiz label[for="q2c"],
+#q2d:focus-visible~.quiz label[for="q2d"],
+#q3a:focus-visible~.quiz label[for="q3a"],
+#q3b:focus-visible~.quiz label[for="q3b"],
+#q3c:focus-visible~.quiz label[for="q3c"],
+#q3d:focus-visible~.quiz label[for="q3d"],
 #t-fork:focus-visible~.tools label[for="t-fork"],
 #t-spoon:focus-visible~.tools label[for="t-spoon"],
 #t-knife:focus-visible~.tools label[for="t-knife"],
@@ -565,6 +573,12 @@ button:focus-visible,
     min-width: 0;
     min-height: 0;
     object-fit: contain;
+    transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+/* 도넛 사진에 마우스를 올리면 통통 튀면서 살짝 돌아감 */
+.why-card:hover img {
+    transform: rotate(-8deg) scale(1.06);
 }
 
 /* SHAPE : 왼쪽 위 글, 오른쪽에 곰돌이를 크게 */
@@ -1296,8 +1310,9 @@ button:focus-visible,
     display: none;
 }
 
-/* 완료 버튼 2개 : 다시 도전 · 다음 구간으로 */
-.clear-btns {
+/* 버튼 2개 나란히 : 탐험 완료(다시 도전 · 다음 구간) · 테스트 결과(자세히 보기 · 다시 하기) */
+.clear-btns,
+.result-btns {
     display: flex;
     justify-content: center;
     gap: 16px;
@@ -1306,6 +1321,10 @@ button:focus-visible,
 
 .clear-btns .btn {
     margin: 0;
+    width: 170px;
+    height: 48px;
+    font-size: 16px;
+    line-height: 48px;
 }
 
 /* 다 찾으면 축하 스프링클이 떨어짐 */
@@ -1351,15 +1370,6 @@ button:focus-visible,
     border-style: solid;
     border-color: #8A7A70;
     animation: none;
-}
-
-/* 완료 버튼은 작게 */
-.clear-btns .btn,
-.clear-btns .btn.line {
-    width: 170px;
-    height: 48px;
-    font-size: 16px;
-    line-height: 48px;
 }
 
 .stage-bar li {
@@ -1594,17 +1604,25 @@ button:focus-visible,
 .compare-list img { margin: 0 auto; }
 .compare-list .cut-ring { width: 72%; }
 .compare-list .cut-jam { width: 66%; }
+
+.compare-list img {
+    transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.compare-list li:hover img {
+    transform: translate(0, -10px) rotate(-6deg);
+}
 /* RING vs JAM : 넓은 화면에서는 왼쪽 사진 2장, 오른쪽 표 + 식감 막대 (한 화면에 다 보이게) */
 @media (min-width: 1101px) {
     #compare {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        grid-template-areas: "label label"
-        "title title"
-        "sub sub"
+        grid-template-areas: "label table"
+        "title table"
+        "sub table"
         "list table"
         "list taste";
-        grid-template-rows: auto;
+        grid-template-rows: min-content min-content min-content auto auto;
         column-gap: 60px;
     }
 
@@ -1622,7 +1640,8 @@ button:focus-visible,
     /* RING vs JAM */
     #compare .compare-table th,
     #compare .compare-table td {
-        padding: 6px 16px;
+        padding: 20px 16px;
+        font-size: 20px;
     }
 
     #compare .compare-table caption {
@@ -1698,6 +1717,11 @@ button:focus-visible,
     width: 20%;
     color: #8A5A44;
     font-size: 16px;
+}
+
+/* 표 내용은 설명 글이라 보통 굵기 */
+.compare-table td {
+    font-weight: 400;
 }
 
 /* 둘 다 같은 내용(colspan)은 가운데 정렬 */
@@ -1811,7 +1835,7 @@ button:focus-visible,
     width: 100%;
     opacity: 0;
     text-align: center;
-    animation: fade 15s infinite;
+    animation: fade 12s infinite;
 }
 
 /* 사진 높이를 똑같이 맞춤 */
@@ -1826,7 +1850,7 @@ button:focus-visible,
     font-size: 24px;
 }
 
-/* 한 장이 완전히 사라진 뒤 다음 장이 나타나게 (15초 중 5초씩, 천천히 읽을 수 있게) */
+/* 한 장이 완전히 사라진 뒤 다음 장이 나타나게 (12초 중 4초씩) */
 @keyframes fade {
     0%,
     33%,
@@ -1845,8 +1869,8 @@ button:focus-visible,
     animation-play-state: paused;
 }
 
-.slide-box ul li:nth-child(2) { animation-delay: 5s; }
-.slide-box ul li:nth-child(3) { animation-delay: 10s; }
+.slide-box ul li:nth-child(2) { animation-delay: 4s; }
+.slide-box ul li:nth-child(3) { animation-delay: 8s; }
 /* HOW I EAT (MY PICKS) 작은 제목 */
 .part-no {
     font-size: 16px;
@@ -1877,8 +1901,25 @@ button:focus-visible,
     text-align: left;
 }
 
-/* 가운데 정렬 제목 */
-.picks-box {
+/* 선택지에 마우스를 올리면 A · B · C · D 동그라미가 채워지고, 누르는 순간 살짝 작아짐 */
+.choices label .key {
+    transition: background .3s, color .3s, transform .3s;
+}
+
+.choices label:hover .key {
+    background: #3A2218;
+    color: #E9F89D;
+    transform: scale(1.15);
+}
+
+.choices label:active {
+    transform: scale(.97);
+}
+
+/* MY PICKS 페이지 구간은 모두 가운데 정렬 */
+.picks-box,
+.eat-box,
+#find {
     text-align: center;
 }
 
@@ -1918,15 +1959,17 @@ button:focus-visible,
     height: 120px;
     object-fit: contain;
     margin-bottom: 12px;
-    transition: transform .4s;
+    transition: transform .6s cubic-bezier(.3, 1.6, .5, 1);
 }
 
+/* 카드에 마우스를 올리면 도넛이 한 바퀴 굴러감 */
 .pick-card:hover img {
-    transform: scale(1.06) rotate(-4deg);
+    transform: scale(1.08) rotate(360deg);
 }
 
-/* 순위 숫자 : 이름 위 작은 꼬리표 */
-.num {
+/* 순위 숫자 · 몇 번째 질문인지 : 제목 위 작은 꼬리표 */
+.num,
+.q-no {
     font-size: 14px;
     letter-spacing: 2px;
     color: #8A5A44;
@@ -1941,6 +1984,7 @@ button:focus-visible,
 .pick-card .desc {
     margin-top: 4px;
     font-size: 18px;
+    font-weight: 400;
     line-height: 1.5;
 }
 
@@ -2011,19 +2055,8 @@ button:focus-visible,
     font-size: 32px;
 }
 
-/* DONUT TEST : 도넛 취향 테스트 (자바스크립트 없이 :checked 로 동작) */
-/* 라디오 버튼은 화면에서만 숨기고 label 로 선택 */
-.answer {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
+/* DONUT TEST : 도넛 취향 테스트 (자바스크립트 없이 :checked 로 동작, 라디오 버튼 대신 label 을 누름) */
 /* 취향 테스트 : 가운데 카드 하나에 질문 → 질문 → 결과가 차례로 나타남 */
-#find {
-    text-align: center;
-}
-
 .quiz {
     max-width: 640px;
     margin: 0 auto;
@@ -2035,35 +2068,56 @@ button:focus-visible,
     padding: 40px;
     border-radius: 28px;
     background: rgba(255, 255, 255, .45);
-    animation: pop .5s;
+    animation: slide-in .5s cubic-bezier(.2, .8, .3, 1);
 }
 
-/* 몇 번째 질문인지 + 진행 막대 */
-.q-no {
-    font-size: 14px;
-    letter-spacing: 2px;
-    color: #8A5A44;
+/* 다음 질문이 오른쪽에서 부드럽게 밀려 들어옴 */
+@keyframes slide-in {
+    0% {
+        opacity: 0;
+        transform: translate(60px, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
 }
 
+/* 진행 막대 */
 .progress {
     display: block;
     height: 8px;
     margin-top: 10px;
     border-radius: 4px;
     background: rgba(58, 34, 24, .1);
-    overflow: hidden;
 }
 
 .progress span {
     display: block;
-    width: 50%;
+    width: 34%;
     height: 100%;
     border-radius: 4px;
     background: #C8324A;
 }
 
+/* 진행 막대가 앞 질문 길이에서 이어서 차오름 */
 .q2 .progress span {
+    width: 67%;
+    animation: grow2 .6s .2s backwards;
+}
+
+.q3 .progress span {
     width: 100%;
+    animation: grow3 .6s .2s backwards;
+}
+
+@keyframes grow2 {
+    0% { width: 34%; }
+}
+
+@keyframes grow3 {
+    0% { width: 67%; }
 }
 
 .question h3 {
@@ -2099,15 +2153,22 @@ button:focus-visible,
 #q1a:checked~.quiz label[for="q1a"],
 #q1b:checked~.quiz label[for="q1b"],
 #q1c:checked~.quiz label[for="q1c"],
+#q1d:checked~.quiz label[for="q1d"],
 #q2a:checked~.quiz label[for="q2a"],
 #q2b:checked~.quiz label[for="q2b"],
-#q2c:checked~.quiz label[for="q2c"] {
+#q2c:checked~.quiz label[for="q2c"],
+#q2d:checked~.quiz label[for="q2d"],
+#q3a:checked~.quiz label[for="q3a"],
+#q3b:checked~.quiz label[for="q3b"],
+#q3c:checked~.quiz label[for="q3c"],
+#q3d:checked~.quiz label[for="q3d"] {
     background: #3A2218;
     color: #E9F89D;
 }
 
-/* Q2 와 결과는 처음엔 숨김 */
+/* Q2 · Q3 · 결과는 처음엔 숨김 */
 .q2,
+.q3,
 .result {
     display: none;
 }
@@ -2115,38 +2176,60 @@ button:focus-visible,
 /* Q1 에 답하면 Q1 은 사라지고 Q2 가 나타남 */
 #q1a:checked~.quiz .q1,
 #q1b:checked~.quiz .q1,
-#q1c:checked~.quiz .q1 {
+#q1c:checked~.quiz .q1,
+#q1d:checked~.quiz .q1 {
     display: none;
 }
 
 #q1a:checked~.quiz .q2,
 #q1b:checked~.quiz .q2,
-#q1c:checked~.quiz .q2 {
+#q1c:checked~.quiz .q2,
+#q1d:checked~.quiz .q2 {
     display: block;
 }
 
 /* Q2 까지 답하면 Q2 도 사라지고 결과 카드만 남음 */
 #q2a:checked~.quiz .q2,
 #q2b:checked~.quiz .q2,
-#q2c:checked~.quiz .q2 {
+#q2c:checked~.quiz .q2,
+#q2d:checked~.quiz .q2 {
     display: none;
 }
 
-/* 두 답의 조합(3 × 3 = 9가지)마다 다른 도넛 결과 카드가 하나씩 나타남 */
-#q1a:checked~#q2a:checked~.quiz .r-aa,
-#q1a:checked~#q2b:checked~.quiz .r-ab,
-#q1a:checked~#q2c:checked~.quiz .r-ac,
-#q1b:checked~#q2a:checked~.quiz .r-ba,
-#q1b:checked~#q2b:checked~.quiz .r-bb,
-#q1b:checked~#q2c:checked~.quiz .r-bc,
-#q1c:checked~#q2a:checked~.quiz .r-ca,
-#q1c:checked~#q2b:checked~.quiz .r-cb,
-#q1c:checked~#q2c:checked~.quiz .r-cc {
+/* Q2 에 답하면 Q3 가 나타남 (Q3 에 아직 답하지 않았을 때만) */
+#q2a:checked~#q3none:checked~.quiz .q3,
+#q2b:checked~#q3none:checked~.quiz .q3,
+#q2c:checked~#q3none:checked~.quiz .q3,
+#q2d:checked~#q3none:checked~.quiz .q3 {
+    display: block;
+}
+
+/* Q3 까지 답하면 Q1 · Q2 답의 조합(4 × 4 = 16가지)마다 도넛 결과 카드가 하나씩 나타남
+   Q1 의 D(기본이 최고)는 A(기본 코팅)처럼, Q2 의 D(추천해 줘요)는 도넛에 어울리는 B(딸기 라떼)처럼 */
+#q1a:checked~#q2a:checked~#q3none:not(:checked)~.quiz .r-aa,
+#q1a:checked~#q2b:checked~#q3none:not(:checked)~.quiz .r-ab,
+#q1a:checked~#q2c:checked~#q3none:not(:checked)~.quiz .r-ac,
+#q1a:checked~#q2d:checked~#q3none:not(:checked)~.quiz .r-ab,
+#q1b:checked~#q2a:checked~#q3none:not(:checked)~.quiz .r-ba,
+#q1b:checked~#q2b:checked~#q3none:not(:checked)~.quiz .r-bb,
+#q1b:checked~#q2c:checked~#q3none:not(:checked)~.quiz .r-bc,
+#q1b:checked~#q2d:checked~#q3none:not(:checked)~.quiz .r-bb,
+#q1c:checked~#q2a:checked~#q3none:not(:checked)~.quiz .r-ca,
+#q1c:checked~#q2b:checked~#q3none:not(:checked)~.quiz .r-cb,
+#q1c:checked~#q2c:checked~#q3none:not(:checked)~.quiz .r-cc,
+#q1c:checked~#q2d:checked~#q3none:not(:checked)~.quiz .r-cb,
+#q1d:checked~#q2a:checked~#q3none:not(:checked)~.quiz .r-aa,
+#q1d:checked~#q2b:checked~#q3none:not(:checked)~.quiz .r-ab,
+#q1d:checked~#q2c:checked~#q3none:not(:checked)~.quiz .r-ac,
+#q1d:checked~#q2d:checked~#q3none:not(:checked)~.quiz .r-ab {
     display: flex;
 }
 
-/* 결과 카드 : 도넛 사진이 카드 위로 튀어나오고, 배경은 도넛 색 */
+/* 결과 카드 : 도넛 사진이 카드 위로 튀어나오고, 배경은 도넛 색
+   (나타나는 움직임은 아래 Q3 기분별 애니메이션) */
 .result {
+    position: relative;
+    z-index: 0;
     flex-direction: column;
     align-items: center;
     gap: 16px;
@@ -2155,24 +2238,30 @@ button:focus-visible,
     border-radius: 28px;
     background: #FBE7A0;
     text-align: center;
-    animation: pop .6s;
 }
 
+/* 결과 도넛이 위에서 살짝 굴러 내려옴 */
 .result img {
     width: 260px;
     max-width: 70%;
     margin-top: -110px;
+    animation: roll-in .8s .15s cubic-bezier(.2, .8, .3, 1.2) backwards;
+}
+
+@keyframes roll-in {
+    0% {
+        opacity: 0;
+        transform: translate(0, -40px) rotate(-30deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0);
+    }
 }
 
 .result .pair {
     display: inline-block;
-}
-
-.result-btns {
-    justify-content: center;
-    display: flex;
-    gap: 16px;
-    margin-top: 30px;
 }
 
 .result .txt {
@@ -2188,10 +2277,141 @@ button:focus-visible,
 .r-ca { background: #EEDCCB; }
 .r-cb { background: #F1DCD3; }
 .r-cc { background: #FFF0C7; }
+
+/* Q3 오늘 기분 : 결과 카드 윗부분(도넛 뒤) 무늬 띠 + 카드가 나타나는 움직임 (도넛 · 문구는 그대로) */
+/* 무늬 띠 : 글자 뒤는 깨끗하게, 카드 윗부분에만 깔림 */
+.result::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: -1;
+    height: 62px;
+    border-radius: 28px 28px 0 0;
+}
+
+/* A 신나요 : 알록달록 스프링클 무늬, 통통 튀며 등장 */
+#q3a:checked~.quiz .result::before {
+    background-image: radial-gradient(circle, #F49AC1 3px, transparent 4px),
+        radial-gradient(circle, #7FD1C7 3px, transparent 4px),
+        radial-gradient(circle, #FFC94D 3px, transparent 4px);
+    background-size: 46px 46px, 58px 58px, 38px 38px;
+    background-position: 0 0, 20px 14px, 10px 28px;
+}
+
+#q3a:checked~.quiz .result {
+    animation: mood-bounce .9s;
+}
+
+/* B 차분해요 : 위에서 은은하게 비치는 하얀 빛, 천천히 나타남 */
+#q3b:checked~.quiz .result::before {
+    background-image: radial-gradient(circle at 50% 0, rgba(255, 255, 255, .75), transparent 65%);
+}
+
+#q3b:checked~.quiz .result {
+    animation: mood-calm 1.2s ease-out;
+}
+
+/* C 설레요 : 분홍 물방울 무늬, 살랑살랑 흔들리며 등장 */
+#q3c:checked~.quiz .result::before {
+    background-image: radial-gradient(circle, rgba(200, 50, 74, .16) 6px, transparent 7px);
+    background-size: 34px 34px;
+}
+
+#q3c:checked~.quiz .result {
+    animation: mood-sway 1s ease-out;
+}
+
+/* D 나른해요 : 비스듬한 줄무늬, 왼쪽에서 느릿느릿 미끄러져 옴 */
+#q3d:checked~.quiz .result::before {
+    background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .45) 0 12px, transparent 12px 28px);
+}
+
+#q3d:checked~.quiz .result {
+    animation: mood-lazy 1.4s ease-out;
+}
+
+@keyframes mood-bounce {
+    0% {
+        opacity: 0;
+        transform: translate(0, -60px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(0, 12px);
+    }
+
+    70% {
+        transform: translate(0, -8px);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes mood-calm {
+    0% {
+        opacity: 0;
+        transform: translate(0, 14px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes mood-sway {
+    0% {
+        opacity: 0;
+        transform: rotate(-4deg);
+    }
+
+    40% {
+        opacity: 1;
+        transform: rotate(3deg);
+    }
+
+    70% {
+        transform: rotate(-1.5deg);
+    }
+
+    100% {
+        transform: rotate(0);
+    }
+}
+
+@keyframes mood-lazy {
+    0% {
+        opacity: 0;
+        transform: translate(-80px, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+}
 /* 여백이 많은 사진(바닐라 잼 · 핑크 피스타치오)은 다른 결과와 크기를 맞춤 */
 .r-ac img,
 .r-bc img {
     transform: scale(1.35);
+    animation-name: roll-in-big;
+}
+
+@keyframes roll-in-big {
+    0% {
+        opacity: 0;
+        transform: translate(0, -40px) rotate(-30deg) scale(1.35);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0) scale(1.35);
+    }
 }
 
 .result h3 {
@@ -2315,6 +2535,7 @@ button:focus-visible,
 .drink-card .combo {
     margin-top: 8px;
     font-size: 28px;
+    font-weight: 600;
     color: #C8324A;
 }
 
@@ -2346,10 +2567,6 @@ button:focus-visible,
     margin: 24px 0 12px;
 }
 
-.eat-box {
-    text-align: center;
-}
-
 /* 넓은 화면 : 한 화면(1920 × 1080)에 다 보이게 높이를 맞춤 */
 @media (min-width: 1101px) {
     .picks-box .big {
@@ -2358,7 +2575,7 @@ button:focus-visible,
 
     /* 음료 조합 · 도넛 카드 높이를 줄여서 브라우저 창(1920 × 1080 화면)에 한 번에 */
     .drink-card {
-        margin-top: 12px;
+        margin-top: 36px;
         padding: 12px 60px;
     }
 
@@ -2710,9 +2927,7 @@ footer {
     .more,
     .prev-btn,
     .hint-btn,
-    .btn,
-    .btn.line,
-    button.btn {
+    .btn {
         font-size: 17px;
     }
 
@@ -2740,5 +2955,46 @@ footer {
 
     .fact-front h3 {
         font-size: 26px;
+    }
+}
+
+/* 좁은 PC 화면 : RING vs JAM 표가 여러 줄로 길어지지 않게 오른쪽(표) 칸을 넓힘 */
+@media (min-width: 1101px) and (max-width: 1535px) {
+    #compare {
+        grid-template-columns: .75fr 1.25fr;
+        /* 좁은 화면에서는 제목이 두 줄로 꺾이지 않게 제목을 위에 길게 둠 */
+        grid-template-areas: "label label"
+        "title title"
+        "sub sub"
+        "list table"
+        "list taste";
+        grid-template-rows: auto;
+    }
+
+    #compare .compare-table th,
+    #compare .compare-table td {
+        padding: 12px 16px;
+    }
+}
+
+@media (min-width: 1101px) and (max-width: 1199px) {
+    #compare {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* 세로가 짧은 PC 화면 : 선택지가 4개라도 질문 카드가 한 화면에 들어오게 */
+@media (min-width: 1101px) and (max-height: 1000px) {
+    .question {
+        padding: 28px 40px;
+    }
+
+    .choices {
+        gap: 8px;
+    }
+
+    .choices label {
+        padding: 11px 24px;
     }
 }
