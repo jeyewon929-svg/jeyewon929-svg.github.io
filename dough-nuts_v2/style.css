@@ -219,6 +219,39 @@ button.btn {
     vertical-align: middle;
 }
 
+/* PC : 구간 하나 = 화면 하나
+   구간마다 화면 높이(상단 메뉴 80px 제외)를 꽉 채우고 내용은 세로 가운데,
+   스크롤하면 구간 시작이 화면 위에 딱 붙음 (scroll-snap) */
+@media (min-width: 1101px) {
+    html {
+        scroll-snap-type: y mandatory;
+    }
+
+    main>div {
+        display: grid;
+        align-content: center;
+        min-height: calc(100vh - 80px);
+        padding-top: 24px;
+        padding-bottom: 24px;
+        scroll-snap-align: start;
+        scroll-margin-top: 80px;
+    }
+
+    .big {
+        padding: 12px 0 20px;
+        font-size: 100px;
+        letter-spacing: -4px;
+    }
+}
+
+/* 1920 × 1080 모니터(브라우저 창 높이 약 940)보다 낮은 화면에서는
+   구간이 화면보다 조금 길 수 있어서 스크롤이 억지로 붙지 않게 */
+@media (min-width: 1101px) and (max-height: 899px) {
+    html {
+        scroll-snap-type: y proximity;
+    }
+}
+
 /*======== 버튼 : 누를 수 있는 것은 모두 반투명 흰색(60%) 알약 + 그림자 (사이트 공통) =========*/
 .btn,
 .btn.line,
@@ -490,6 +523,13 @@ button:focus-visible,
     transform: scale(1.03);
 }
 
+@media (min-width: 1101px) {
+    /* HOME 첫 화면 : 도넛 크기를 남은 높이에 맞춤 */
+    .title~.donut {
+        width: calc((100vh - 380px) * 1.3);
+    }
+}
+
 /*======== HOME : WHY DONUTS =========*/
 /* 크기와 비율이 다른 세 칸
    SHAPE : 크고 넓게 · TEXTURE : 좁고 길게(tall) · COATING : 낮고 길게(wide) */
@@ -589,6 +629,10 @@ button:focus-visible,
 @media (min-width: 1101px) {
     .why-box .big {
         padding: 10px 0 24px;
+    }
+
+    .why-grid {
+        grid-template-rows: 210px 210px 150px;
     }
 }
 
@@ -1569,9 +1613,55 @@ button:focus-visible,
     #compare .sub { grid-area: sub; margin-bottom: 10px; }
     #compare .compare-list { grid-area: list; align-self: center; }
     #compare .compare-table { grid-area: table; margin-top: 0; }
-    #compare .taste { grid-area: taste; }
+    #compare .taste { grid-area: taste; margin-top: 16px; }
     #compare .bar-list strong {
         font-size: 20px;
+    }
+
+    /* WHY DONUTS */
+    /* RING vs JAM */
+    #compare .compare-table th,
+    #compare .compare-table td {
+        padding: 6px 16px;
+    }
+
+    #compare .compare-table caption {
+        margin-bottom: 8px;
+        font-size: 24px;
+    }
+
+    #compare .taste h3 {
+        font-size: 24px;
+    }
+
+    #compare .legend {
+        margin: 8px 0 12px;
+    }
+
+    #compare .bar-list li {
+        margin-bottom: 4px;
+    }
+
+    #compare .taste-btn {
+        margin-bottom: 8px;
+    }
+
+    #compare .track {
+        height: 12px;
+        margin: 3px 0;
+    }
+
+    /* THREE JAMS */
+    #guide .slide-box {
+        height: 430px;
+    }
+
+    #guide .slide-box li img {
+        height: 340px;
+    }
+
+    #guide .slide-box li p {
+        margin-top: 20px;
     }
 }
 
@@ -2080,6 +2170,9 @@ button:focus-visible,
 
 .result-btns {
     justify-content: center;
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
 }
 
 .result .txt {
@@ -2104,13 +2197,6 @@ button:focus-visible,
 .result h3 {
     margin: 8px 0 10px;
     font-size: 44px;
-}
-
-/* 결과 버튼 2개 : 자세히 보기(모달) · 다시 하기 */
-.result-btns {
-    display: flex;
-    gap: 16px;
-    margin-top: 30px;
 }
 
 .result .btn {
@@ -2243,6 +2329,7 @@ button:focus-visible,
     flex: 1;
     padding-top: 24px;
     border-top: 3px solid #3A2218;
+    text-align: left;
 }
 
 .step {
@@ -2261,10 +2348,6 @@ button:focus-visible,
 
 .eat-box {
     text-align: center;
-}
-
-.steps li {
-    text-align: left;
 }
 
 /* 넓은 화면 : 한 화면(1920 × 1080)에 다 보이게 높이를 맞춤 */
@@ -2294,6 +2377,32 @@ button:focus-visible,
     .pick-card img {
         height: 100px;
     }
+
+    /* FIND YOURS 결과 : 도넛 사진을 조금 작게 */
+    .result {
+        gap: 10px;
+        margin-top: 60px;
+        padding: 0 32px 24px;
+    }
+
+    .result img {
+        width: 160px;
+        margin-top: -60px;
+    }
+
+    .result h3 {
+        margin: 4px 0 6px;
+        font-size: 32px;
+    }
+
+    .result-btns {
+        margin-top: 16px;
+    }
+
+    /* 테스트 아래 "첫 화면으로" 버튼 */
+    #find>.btn {
+        margin-top: 24px;
+    }
 }
 
 /* 중간 화면 : 사진을 조금 작게 */
@@ -2322,6 +2431,12 @@ footer ul {
     gap: 30px;
 }
 
+@media (min-width: 1101px) {
+    footer {
+        scroll-snap-align: end;
+    }
+}
+
 /*======== 스크롤 안내 (사이트 공통) =========*/
 /* 화면 오른쪽 아래에 고정 : 세로 글자 + 통통 튀는 화살표 (누르는 곳이 아니라 버튼 모양 없음) */
 .scroll-hint {
@@ -2338,6 +2453,14 @@ footer ul {
     letter-spacing: 3px;
     color: #8A5A44;
     pointer-events: none;
+}
+
+/* 마지막 구간과 푸터는 스크롤 안내보다 위에 그려서,
+   더 내려갈 곳이 없는 마지막 화면에서는 안내가 가려짐 */
+main>div:last-child,
+footer {
+    position: relative;
+    z-index: 6;
 }
 
 /* 큰 화살표가 위아래로 통통 튐 */
@@ -2360,7 +2483,7 @@ footer ul {
 }
 
 /*======== 반응형 =========*/
-@media (max-width: 1200px) {
+@media (max-width: 1100px) {
     .fact-front,
     .fact-back {
         padding: 30px;
@@ -2569,133 +2692,8 @@ footer ul {
     }
 }
 
-/*======== PC : 어떤 화면 크기든 구간 하나가 화면 하나에 딱 맞게 =========*/
-/* 1. 구간마다 화면 높이(상단 메뉴 80px 제외)를 꽉 채우고 내용은 세로 가운데
-   2. 스크롤하면 구간 시작이 화면 위에 딱 붙음 (scroll-snap) */
+/*======== PC 글씨 크기 : 꼬리표 · 버튼 16px 이상, 설명 18px 이상 =========*/
 @media (min-width: 1101px) {
-    html {
-        scroll-snap-type: y mandatory;
-    }
-
-    main>div {
-        display: grid;
-        align-content: center;
-        min-height: calc(100vh - 80px);
-        padding-top: 24px;
-        padding-bottom: 24px;
-        scroll-snap-align: start;
-        scroll-margin-top: 80px;
-    }
-
-    footer {
-        scroll-snap-align: end;
-    }
-
-    /* 큰 영문 제목을 조금 줄임 */
-    .big {
-        letter-spacing: -4px;
-        padding: 12px 0 20px;
-    }
-
-    /* HOME 첫 화면 : 도넛 크기를 남은 높이에 맞춤 */
-    .title~.donut {
-        width: calc((100vh - 380px) * 1.3);
-    }
-
-    /* WHY DONUTS */
-    .why-box,
-    #compare,
-    #guide,
-    .picks-box {
-        padding-top: 24px;
-        padding-bottom: 24px;
-    }
-
-    .why-grid {
-        grid-template-rows: 210px 210px 150px;
-    }
-
-    /* RING vs JAM */
-    #compare .compare-table th,
-    #compare .compare-table td {
-        padding: 6px 16px;
-    }
-
-    #compare .compare-table caption {
-        margin-bottom: 8px;
-        font-size: 24px;
-    }
-
-    #compare .taste h3 {
-        font-size: 24px;
-    }
-
-    #compare .legend {
-        margin: 8px 0 12px;
-    }
-
-    #compare .bar-list li {
-        margin-bottom: 4px;
-    }
-
-    #compare .taste {
-        margin-top: 16px;
-    }
-
-    #compare .taste-btn {
-        margin-bottom: 8px;
-    }
-
-    #compare .track {
-        height: 12px;
-        margin: 3px 0;
-    }
-
-    /* THREE JAMS */
-    #guide .slide-box {
-        height: 430px;
-    }
-
-    #guide .slide-box li img {
-        height: 340px;
-    }
-
-    #guide .slide-box li p {
-        margin-top: 20px;
-    }
-
-    /* FIND YOURS 결과 : 도넛 사진을 조금 작게 */
-    .result {
-        gap: 10px;
-        margin-top: 60px;
-        padding: 0 32px 24px;
-    }
-
-    .result img {
-        width: 160px;
-        margin-top: -60px;
-    }
-
-    .result h3 {
-        margin: 4px 0 6px;
-        font-size: 32px;
-    }
-
-    .result-btns {
-        margin-top: 16px;
-    }
-
-    #find>.btn {
-        margin-top: 24px;
-    }
-}
-
-/* PC : 한 화면에 맞추고 남는 공간만큼 글씨를 키움 (꼬리표 · 버튼 16px 이상, 설명 18px 이상) */
-@media (min-width: 1101px) {
-    .big {
-        font-size: 100px;
-    }
-
     .label,
     .step,
     .num,
@@ -2742,13 +2740,5 @@ footer ul {
 
     .fact-front h3 {
         font-size: 26px;
-    }
-}
-
-/* 1920 × 1080 모니터(브라우저 창 높이 약 940)보다 낮은 화면에서는
-   구간이 화면보다 조금 길 수 있어서 스크롤이 억지로 붙지 않게 */
-@media (min-width: 1101px) and (max-height: 899px) {
-    html {
-        scroll-snap-type: y proximity;
     }
 }
