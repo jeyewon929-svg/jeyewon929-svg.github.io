@@ -2990,7 +2990,7 @@ footer {
 }
 
 /*======== 태블릿 · 모바일 (~ 1100px) =========*/
-@media (max-width: 1100px) {
+@media (max-width: 1023px) {
     .fact-front,
     .fact-back {
         padding: 30px;
@@ -3079,8 +3079,8 @@ footer {
     }
 }
 
-/*======== 태블릿 (769 ~ 1100px) =========*/
-@media (min-width: 769px) and (max-width: 1100px) {
+/*======== 태블릿 (769 ~ 1023px) =========*/
+@media (min-width: 769px) and (max-width: 1023px) {
     .why-grid {
         grid-template-rows: 220px 220px 170px;
     }
@@ -3267,7 +3267,7 @@ footer {
 }
 
 /*======== PC (1101px ~) =========*/
-@media (min-width: 1101px) {
+@media (min-width: 1024px) {
     /* 모든 구간 : 제목 묶음(꼬리표 · 제목 · 설명) 아래와 내용 사이 간격을 똑같이 */
     main>section>.sub,
     .tab-box .sub {
@@ -3693,8 +3693,8 @@ footer {
         font-size: 18px;
     }
 
-    /* '비교해 보기' 버튼 : 오른쪽 끝, 도넛 이름(링 도넛 · 잼 도넛) 줄과 같은 높이 */
-    /* 칸 아래에서부터 쌓아 올림 : 도넛 묶음 아래 여백 70 + 설명 줄 30 + (이름 줄 44 - 버튼 54) ÷ 2 = 95px */
+    /* '비교해 보기' 버튼 : 오른쪽 끝, 도넛 설명(가볍고 쫀득한 빵 결) 줄과 같은 높이 */
+    /* 칸 아래에서부터 쌓아 올림 : 도넛 묶음 아래 여백 70 + (설명 줄 30 - 버튼 54) ÷ 2 = 58px */
     #compare .taste-btn {
         grid-area: btn;
         align-self: end;
@@ -3702,7 +3702,7 @@ footer {
         margin: 0;
         padding: 14px 34px;
         line-height: 26px;
-        margin-bottom: 95px;
+        margin-bottom: 58px;
     }
 
     /* 이름 · 설명 줄 높이를 정해 두고 한 줄로 유지 (버튼 위치 계산이 화면 폭과 상관없이 맞도록) */
@@ -3915,8 +3915,8 @@ footer {
     }
 }
 
-/*======== 작은 노트북 (1101 ~ 1365px) =========*/
-@media (min-width: 1101px) and (max-width: 1365px) {
+/*======== 작은 노트북 (1024 ~ 1365px) =========*/
+@media (min-width: 1024px) and (max-width: 1365px) {
     .records {
         gap: 12px;
     }
@@ -3975,8 +3975,8 @@ footer {
     }
 }
 
-/*======== 아주 좁은 PC (1101 ~ 1279px) =========*/
-@media (min-width: 1101px) and (max-width: 1279px) {
+/*======== 아주 좁은 PC (1024 ~ 1279px) =========*/
+@media (min-width: 1024px) and (max-width: 1279px) {
     /* 음료 조합 카드 : 글 칸이 좁아 제목이 한 글자씩 꺾이지 않게 사진과의 간격 · 양옆 여백을 줄임 */
     .drink-card {
         gap: 50px;
@@ -4030,8 +4030,91 @@ footer {
     }
 }
 
+/*======== 가장 작은 PC (1024 ~ 1100px) =========*/
+/* PC 배치는 그대로 두고 크기만 살짝 줄여서 1101px 화면과 같은 모양으로 보이게 */
+@media (min-width: 1024px) and (max-width: 1100px) {
+    /* 양옆 여백을 줄여 내용 폭을 1101px 화면과 비슷하게 (SCROLL 안내 자리는 남겨 둠) */
+    main>section:not(.donut-box) {
+        padding-left: 56px;
+        padding-right: 56px;
+    }
+
+    /* SCROLL 안내 : 조금 작게, 오른쪽 여백 안에만 */
+    .scroll-hint {
+        right: 14px;
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .scroll-arrow {
+        font-size: 36px;
+    }
+
+    /* 첫 화면 : 문구를 줄이고, 도넛이 문구를 덮지 않는 크기까지만 */
+    .tagline {
+        font-size: 26px;
+    }
+
+    .title~.donut {
+        max-width: min(765px, calc((100vw - 535px) * 1.136));
+    }
+
+    /* 구간 제목이 두 줄로 꺾이지 않게 */
+    main .big,
+    .lab-box .big,
+    .part-title {
+        font-size: 80px;
+    }
+
+    /* WHY DONUTS : 좁은 칸의 TEXTURE 가 칸 밖으로 나가지 않게 */
+    .why-card.tall h3 {
+        font-size: 46px;
+    }
+
+    /* 상식 카드 뒷면 답이 카드 밖으로 넘치지 않게 */
+    .fact-back p {
+        font-size: 18px;
+    }
+
+    /* 탐험 게임 진행 단계 4개가 왼쪽 칸 안에 한 줄로 */
+    .stage-bar {
+        gap: 14px;
+    }
+
+    /* MY PICKS : 음료 조합 사진 · 추천 도넛 줄을 조금 작게 */
+    .drink-card img {
+        height: 300px;
+    }
+
+    .pick-row {
+        grid-template-columns: 120px 300px 1fr;
+        column-gap: 36px;
+    }
+
+    .pick-row.reverse {
+        grid-template-columns: 1fr 300px 120px;
+    }
+
+    .pick-no {
+        font-size: 120px;
+    }
+
+    .pick-photo img {
+        height: 230px;
+    }
+
+    /* HOW I EAT : 단계 제목이 두 줄로 꺾이지 않게 */
+    .steps {
+        gap: 40px;
+    }
+
+    .steps h3 {
+        font-size: 28px;
+    }
+}
+
 /*======== 세로가 짧은 PC (높이 ~ 1000px) =========*/
-@media (min-width: 1101px) and (max-height: 1000px) {
+@media (min-width: 1024px) and (max-height: 1000px) {
     /* 결과 카드 : 음료 줄 위 여백만 살짝 줄여서 한 화면에 */
     .result .pair {
         margin-top: 8px;
@@ -4044,7 +4127,7 @@ footer {
 }
 
 /*======== 세로가 짧은 PC (높이 ~ 900px) =========*/
-@media (min-width: 1101px) and (max-height: 900px) {
+@media (min-width: 1024px) and (max-height: 900px) {
     .question {
         padding: 34px 52px;
     }
@@ -4063,7 +4146,7 @@ footer {
 }
 
 /*======== 세로가 아주 짧은 PC (높이 ~ 800px) =========*/
-@media (min-width: 1101px) and (max-height: 800px) {
+@media (min-width: 1024px) and (max-height: 800px) {
     /* 위아래 여백을 줄여서 내용이 한 화면에 더 들어오게 (첫 화면 제외) */
     main>section:not(.donut-box) {
         padding-top: 100px;
@@ -4084,9 +4167,9 @@ footer {
         margin-bottom: 44px;
     }
 
-    /* 도넛 묶음 아래 여백 44 + 설명 줄 30 + (이름 줄 44 - 버튼 54) ÷ 2 */
+    /* 도넛 묶음 아래 여백 44 + (설명 줄 30 - 버튼 54) ÷ 2 */
     #compare .taste-btn {
-        margin-bottom: 69px;
+        margin-bottom: 32px;
     }
 
     /* 도넛이 작아진 만큼 버튼 앞 간격도 두 도넛 사이와 같게 */
@@ -4109,7 +4192,7 @@ footer {
 
 /*======== 세로가 아주아주 짧은 PC (높이 ~ 760px, 예: 1280 x 720 프로젝터) =========*/
 /* 탐험 게임 : 제목 묶음 위아래 여백만 줄여서 발견 카드 3장까지 한 화면에 */
-@media (min-width: 1101px) and (max-height: 760px) {
+@media (min-width: 1024px) and (max-height: 760px) {
     main>section.lab-box {
         padding-top: 16px;
     }
@@ -4131,9 +4214,9 @@ footer {
     }
 }
 
-/*======== 태블릿 ~ 작은 PC (769 ~ 1100px) =========*/
+/*======== 태블릿 ~ 작은 PC (769 ~ 1023px) =========*/
 /* 오른쪽 아래 SCROLL 안내와 내용이 겹치지 않게 : 안내는 오른쪽 끝으로, 내용은 양옆 여백 */
-@media (min-width: 769px) and (max-width: 1100px) {
+@media (min-width: 769px) and (max-width: 1023px) {
     .scroll-hint {
         right: 12px;
     }
