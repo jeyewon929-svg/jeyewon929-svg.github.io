@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="picks-page">
     <!-- 장면 전환 : 페이지를 열면 도넛 상자가 떨어지고, 뚜껑이 열리며 도넛이 튀어나온 뒤 사라짐 (CSS 애니메이션) -->
     <div class="intro" aria-hidden="true">
         <div class="box-stage">
@@ -40,7 +40,7 @@
             <div class="picks-box pick">
                 <p class="label">01 · PICK 나의 추천</p>
                 <h2 class="big">MY PICKS</h2>
-                <!-- 나의 음료 조합 : 제목 바로 아래 (누르는 카드가 아님) -->
+                <!-- 나의 음료 조합 : 제목 아래 크게 -->
                 <div class="drink-card">
                     <img src="img/drink_pair.webp" alt="딸기 도넛과 딸기 라떼">
                     <div class="txt">
@@ -51,48 +51,57 @@
                     </div>
                 </div>
 
+                <!-- 추천 도넛 소제목 + 누르라는 안내 -->
+                <h3 class="pick-head">나의 추천 도넛</h3>
                 <p class="hint">도넛을 눌러 추천 이유를 확인해 보세요</p>
 
-                <!-- 추천 도넛 3개 : 같은 모양 카드, 카드 전체가 눌림 -->
-                <div class="pick-grid">
-                    <a href="#modal1" class="pick-card">
+                <!-- 추천 도넛 3개 : 큰 사진 + 큰 숫자를 왼쪽 · 오른쪽 번갈아 (줄 전체가 눌림) -->
+                <a href="#modal1" class="pick-row">
+                    <span class="pick-no">01</span>
+                    <span class="pick-photo">
                         <img src="img/pick_glazed.webp" alt="글레이즈드 링 도넛">
-                        <span class="num">01</span>
+                    </span>
+                    <span class="pick-txt">
                         <strong>글레이즈드</strong>
                         <span class="desc">얇은 설탕 코팅이 바삭한 기본 맛.</span>
-                        <span class="pick-bottom">
-                            <span class="pick-tag">#얇은 코팅</span>
-                            <span class="more">자세히 보기 +</span>
-                        </span>
-                    </a>
-                    <a href="#modal2" class="pick-card">
+                        <span class="pick-tag">#얇은 코팅</span>
+                        <span class="more">자세히 보기 +</span>
+                    </span>
+                </a>
+                <a href="#modal2" class="pick-row reverse">
+                    <span class="pick-no">02</span>
+                    <span class="pick-photo">
                         <img src="img/pick_lavender.webp" alt="라벤더 아이싱 스프링클 링 도넛">
-                        <span class="num">02</span>
+                    </span>
+                    <span class="pick-txt">
                         <strong>라벤더 스프링클</strong>
                         <span class="desc">연보라 아이싱에 스프링클이 톡톡.</span>
-                        <span class="pick-bottom">
-                            <span class="pick-tag">#쫀득한 반죽</span>
-                            <span class="more">자세히 보기 +</span>
-                        </span>
-                    </a>
-                    <a href="#modal3" class="pick-card">
+                        <span class="pick-tag">#쫀득한 반죽</span>
+                        <span class="more">자세히 보기 +</span>
+                    </span>
+                </a>
+                <a href="#modal3" class="pick-row">
+                    <span class="pick-no">03</span>
+                    <span class="pick-photo">
                         <img src="img/s_cruller.webp" alt="초코 크룰러 도넛">
-                        <span class="num">03</span>
+                    </span>
+                    <span class="pick-txt">
                         <strong>초코 크룰러</strong>
                         <span class="desc">꼬인 반죽에 초코를 반만 입혔어요.</span>
-                        <span class="pick-bottom">
-                            <span class="pick-tag">#독특한 모양</span>
-                            <span class="more">자세히 보기 +</span>
-                        </span>
-                    </a>
-                </div>
+                        <span class="pick-tag">#독특한 모양</span>
+                        <span class="more">자세히 보기 +</span>
+                    </span>
+                </a>
 
                 <div id="modal1" class="modal">
                     <div class="modal-content">
                         <a href="#close" class="close-btn">&times;</a>
                         <img src="img/pick_glazed.webp" alt="글레이즈드 링 도넛 큰 이미지">
-                        <p>01 글레이즈드 : 얇은 설탕 코팅이 감싸져 있는 기본 맛.</p>
-                        <p>추천 이유 : <strong>얇은 코팅</strong>이라 부담 없이 자꾸 손이 가요.</p>
+                        <p class="modal-title">01 글레이즈드</p>
+                        <div class="modal-txt">
+                            <p>얇은 설탕 코팅이 감싸져 있는 기본 맛.</p>
+                            <p>추천 이유 : <strong>얇은 코팅</strong>이라 부담 없이 자꾸 손이 가요.</p>
+                        </div>
                         <div class="modal-nav">
                             <a href="#modal3">← 이전</a>
                             <a href="#modal2">다음 →</a>
@@ -103,8 +112,11 @@
                     <div class="modal-content">
                         <a href="#close" class="close-btn">&times;</a>
                         <img src="img/pick_lavender.webp" alt="라벤더 스프링클 링 도넛 큰 이미지">
-                        <p>02 라벤더 스프링클 : 연보라 아이싱에 알록달록 스프링클이 톡톡 씹혀요.</p>
-                        <p>추천 이유 : 보기만 해도 <strong>신나는 색</strong>이라 기분 전환이 필요할 때 딱이에요.</p>
+                        <p class="modal-title">02 라벤더 스프링클</p>
+                        <div class="modal-txt">
+                            <p>연보라 아이싱에 알록달록 스프링클이 톡톡 씹혀요.</p>
+                            <p>추천 이유 : 보기만 해도 <strong>신나는 색</strong>이라 기분 전환이 필요할 때 딱이에요.</p>
+                        </div>
                         <div class="modal-nav">
                             <a href="#modal1">← 이전</a>
                             <a href="#modal3">다음 →</a>
@@ -115,8 +127,11 @@
                     <div class="modal-content">
                         <a href="#close" class="close-btn">&times;</a>
                         <img src="img/s_cruller.webp" alt="초코 크룰러 도넛 큰 이미지">
-                        <p>03 초코 크룰러 : 꼬인 결 사이로 바삭하고 가볍게 부서져요.</p>
-                        <p>추천 이유 : 반은 꿀 글레이즈, 반은 초코라 <strong>한 개로 두 가지 맛</strong>이에요.</p>
+                        <p class="modal-title">03 초코 크룰러</p>
+                        <div class="modal-txt">
+                            <p>꼬인 결 사이로 바삭하고 가볍게 부서져요.</p>
+                            <p>추천 이유 : 반은 꿀 글레이즈, 반은 초코라 <strong>한 개로 두 가지 맛</strong>이에요.</p>
+                        </div>
                         <div class="modal-nav">
                             <a href="#modal2">← 이전</a>
                             <a href="#modal1">다음 →</a>
@@ -134,17 +149,17 @@
                     <li>
                         <span class="step">STEP 01</span>
                         <h3>반으로 가르기</h3>
-                        <p>손으로 살살 갈라서 잼이 쭉 늘어나는 걸 구경해요.</p>
+                        <p>손으로 살살 갈라서<br>잼이 쭉 늘어나는 걸 구경해요.</p>
                     </li>
                     <li>
                         <span class="step">STEP 02</span>
                         <h3>가운데부터 한 입</h3>
-                        <p>잼이 가장 많은 가운데를 먼저 먹어야 끝까지 촉촉해요.</p>
+                        <p>잼이 가장 많은 가운데를<br>먼저 먹어야 끝까지 촉촉해요.</p>
                     </li>
                     <li>
                         <span class="step">STEP 03</span>
                         <h3>라떼 한 모금</h3>
-                        <p>단맛이 진해질 때 딸기 라떼로 입을 정리해요.</p>
+                        <p>단맛이 진해질 때<br>딸기 라떼로 입을 정리해요.</p>
                     </li>
                 </ol>
             </div>
@@ -185,7 +200,7 @@
                                 <label for="q1a"><span class="key">A</span>✨ 반짝이는 코팅</label>
                                 <label for="q1b"><span class="key">B</span>🎨 예쁜 색깔</label>
                                 <label for="q1c"><span class="key">C</span>🍩 독특한 모양</label>
-                                <label for="q1d"><span class="key">D</span>😋 뭐니 뭐니 해도 맛이 최고</label>
+                                <label for="q1d"><span class="key">D</span>😋 맛이 최고</label>
                             </div>
                         </div>
 
