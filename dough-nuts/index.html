@@ -10,9 +10,15 @@
 </head>
 
 <body>
-
-
-
+    <!-- 장면 전환 : 페이지를 열면 도넛 상자가 떨어지고, 뚜껑이 열리며 도넛이 튀어나온 뒤 사라짐 (CSS 애니메이션) -->
+    <div class="intro" aria-hidden="true">
+        <div class="box-stage">
+            <img class="box-closed" src="img/box_closed.webp" alt="">
+            <img class="box-open" src="img/box_open.webp" alt="">
+            <img class="box-donut" src="img/jam_whole.webp" alt="">
+            <img class="box-lid" src="img/box_lid.webp" alt="">
+        </div>
+    </div>
 
     <div id="wrap">
         <header>
@@ -29,21 +35,15 @@
             </nav>
         </header>
 
-
-
-
         <main>
             <!-- donut-box : 도넛을 누르면 주소가 #cut 으로 바뀌고 :target 으로 갈라짐 -->
-            <div class="donut-box" id="cut">
+            <section class="donut-box play" id="cut">
                 <h2 class="title">DOUGH, NUTS!</h2>
-                <a href="#cut" class="donut roll">
-                    <img class="left" src="img/jam_open_left.webp" alt="">
-                    <img class="right" src="img/jam_open_right.webp" alt="갈라진 딸기잼 도넛">
+                <a href="#cut" class="donut split roll">
+                    <img class="half left" src="img/jam_open_left.webp" alt="">
+                    <img class="half right" src="img/jam_open_right.webp" alt="갈라진 딸기잼 도넛">
                     <img class="whole" src="img/jam_whole.webp" alt="딸기잼 도넛">
-                    <!-- 잼 방울 : 자르면 아래로 똑 떨어짐 -->
-                    <span class="drip"></span>
-                    <span class="drip"></span>
-                    <span class="drip"></span>
+
                 </a>
                 <!-- 스프링클 비 : 도넛을 자르면 한 번 떨어짐 -->
                 <div class="sprinkles" aria-hidden="true">
@@ -53,46 +53,148 @@
                     <span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
                 <p class="tagline">Crack it open.<br>Taste the inside.</p>
-                <p class="hint">도넛을 클릭해서 잘라보세요</p>
+                <a href="#cut" class="btn cut-btn">도넛 잘라보기</a>
                 <a href="#" class="btn back">다시 합치기</a>
-            </div>
+            </section>
 
-
-
-
-            <!-- why-box : 글 + 사진을 한 줄씩, 좌우 번갈아 -->
-            <div class="why-box">
+            <!-- why-box : 도넛을 이루는 세 가지를 크기가 다른 세 칸으로 (읽는 내용이라 카드 없이) -->
+            <section class="why-box info">
+                <p class="label">01 · INFO 알아보기</p>
                 <h2 class="big">WHY DONUTS?</h2>
-                <div class="row">
-                    <div class="txt">
-                        <h3>SHAPE</h3>
-                        <p>모양 — 둥근 링과 구멍 없는 볼</p>
+                <div class="why-grid">
+                    <div class="why-card shape">
+                        <div class="txt">
+                            <span class="why-no">01</span>
+                            <h3>SHAPE</h3>
+                            <p>모양 — 둥근 링, 구멍 없는 볼, 곰돌이까지</p>
+                        </div>
+                        <img src="img/shape_bear.webp" alt="리본을 단 곰돌이 모양 초코 도넛">
                     </div>
-                    <img src="img/shape.webp" alt="밀크초코 링 도넛">
-                </div>
-                <div class="row reverse">
-                    <div class="txt">
-                        <h3>COATING</h3>
-                        <p>코팅 — 글레이즈, 아이싱, 토핑</p>
+                    <div class="why-card tall">
+                        <div class="txt">
+                            <span class="why-no">02</span>
+                            <h3>TEXTURE</h3>
+                            <p>식감 —<br>폭신한 빵과 부드러운 크림</p>
+                        </div>
+                        <img src="img/cut_cream.webp" alt="커스터드 크림 도넛 단면">
                     </div>
-                    <img src="img/coating.webp" alt="바닐라 링 도넛">
-                </div>
-                <div class="row">
-                    <div class="txt">
-                        <h3>TEXTURE</h3>
-                        <p>식감 — 폭신한 빵과 쫀득한 잼</p>
+                    <div class="why-card wide">
+                        <div class="txt">
+                            <span class="why-no">03</span>
+                            <h3>COATING</h3>
+                            <p>코팅 — 글레이즈, 아이싱, 토핑</p>
+                        </div>
+                        <img src="img/coating_mint.webp" alt="민트 글레이즈에 초코를 뿌린 링 도넛">
                     </div>
-                    <img src="img/texture.webp" alt="블루베리잼 도넛 단면">
                 </div>
-                <a href="inside.html" class="btn">도넛 속 살펴보기</a>
-            </div>
+            </section>
+
+            <!-- compare-box : 링 도넛과 잼 도넛 비교 (INSIDE 에서 옮겨 옴) -->
+            <section class="tab-box info" id="compare">
+                <p class="label">02 · INFO 비교하기</p>
+                <h2 class="big">RING vs JAM</h2>
+                <p class="sub">구멍 뚫린 링 도넛과 잼을 품은 볼 도넛, 무엇이 다를까요?</p>
+                <ul class="compare-list">
+                    <li>
+                        <img class="cut-ring" src="img/cut_ring.webp" alt="글레이즈드 링 도넛 단면">
+                        <strong>링 도넛</strong>
+                        <p>가볍고 쫀득한 빵 결</p>
+                    </li>
+                    <li>
+                        <img class="cut-jam" src="img/jam_pink_ball.webp" alt="딸기잼이 삐져나온 핑크 슈거 볼 도넛">
+                        <strong>잼 도넛</strong>
+                        <p>폭신한 빵과 새콤한 잼</p>
+                    </li>
+                </ul>
+
+                <!-- 식감 비교 막대 : 버튼을 누르면 막대가 차오름 -->
+                <div class="taste">
+                    <h3>식감 비교</h3>
+                    <p class="legend"><span class="ring">링 도넛</span><span class="jam">잼 도넛</span></p>
+                    <input type="checkbox" id="tasteToggle" class="answer">
+                    <label for="tasteToggle" class="taste-btn">비교해 보기</label>
+                    <ul class="bar-list">
+                        <li>
+                            <strong>단맛</strong>
+                            <div class="bars">
+                                <span class="track"><span class="fill ring"></span></span>
+                                <span class="track"><span class="fill jam"></span></span>
+                            </div>
+                        </li>
+                        <li>
+                            <strong>쫀득함</strong>
+                            <div class="bars">
+                                <span class="track"><span class="fill ring"></span></span>
+                                <span class="track"><span class="fill jam"></span></span>
+                            </div>
+                        </li>
+                        <li>
+                            <strong>폭신함</strong>
+                            <div class="bars">
+                                <span class="track"><span class="fill ring"></span></span>
+                                <span class="track"><span class="fill jam"></span></span>
+                            </div>
+                        </li>
+                        <li>
+                            <strong>촉촉함</strong>
+                            <div class="bars">
+                                <span class="track"><span class="fill ring"></span></span>
+                                <span class="track"><span class="fill jam"></span></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- facts-box : 누르면 뒤집히는 도넛 상식 카드 -->
+            <section class="facts-box info">
+                <p class="label">03 · INFO 재미있는 상식</p>
+                <h2 class="big">DONUT FACTS</h2>
+                <p class="sub">카드를 누르면 답이 보여요</p>
+                <ul class="fact-list">
+                    <li class="fact" tabindex="0">
+                        <div class="fact-inner">
+                            <div class="fact-front">
+                                <span class="step">FACT 01</span>
+                                <h3>doughnut과 donut,<br>맞는 철자는?</h3>
+                                <span class="flip-hint">눌러서 답 보기 ↻</span>
+                            </div>
+                            <div class="fact-back">
+                                <p>둘 다 맞아요!<br>사전은 doughnut을 기본 표기로,<br>donut은 미국식 간단한 표기예요.</p>
+                                <a href="https://www.dictionary.com/e/doughnut-vs-donut/" target="_blank" rel="noopener" class="source">출처 보기 ↗</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="fact" tabindex="0">
+                        <div class="fact-inner">
+                            <div class="fact-front">
+                                <span class="step">FACT 02</span>
+                                <h3>도넛이라는 이름의 뜻은?</h3>
+                                <span class="flip-hint">눌러서 답 보기 ↻</span>
+                            </div>
+                            <div class="fact-back">
+                                <p>반죽(dough)과 nut을<br>합친 말이에요.<br>nut은 견과가 아니라<br>‘작고 둥근 과자’라는 옛 뜻이에요.</p>
+                                <a href="https://en.wikipedia.org/wiki/Doughnut#Etymology" target="_blank" rel="noopener" class="source">출처 보기 ↗</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="fact" tabindex="0">
+                        <div class="fact-inner">
+                            <div class="fact-front">
+                                <span class="step">FACT 03</span>
+                                <h3>도넛을 기념하는 날이 있다?</h3>
+                                <span class="flip-hint">눌러서 답 보기 ↻</span>
+                            </div>
+                            <div class="fact-back">
+                                <p>네! 미국은<br><strong>6월 첫째 금요일</strong>이 도넛의 날!<br>1938년 시카고 구세군이<br>1차 대전 때 도넛을 나눠 준<br>봉사자들을 기리며 시작했어요.</p>
+                                <a href="https://en.wikipedia.org/wiki/National_Doughnut_Day" target="_blank" rel="noopener" class="source">출처 보기 ↗</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <a href="inside.html" class="btn">도넛 속 탐험하러 가기</a>
+            </section>
         </main>
-
-
-
-
-
-
 
         <footer>
             <p>&copy; DOUGH, NUTS! 2026.</p>
@@ -100,6 +202,9 @@
                 <li><a href="#">Back to top</a></li>
             </ul>
         </footer>
+
+        <!-- 스크롤 안내 : 화면 오른쪽에 고정 (내려도 같은 자리, 누르는 곳 아님) -->
+        <p class="scroll-hint" aria-hidden="true">SCROLL<span class="scroll-arrow">↓</span></p>
     </div>
 </body>
 
